@@ -20,6 +20,54 @@ const BASE = 'https://suphanutn.github.io/subsakana-website/';
 
 const EPISODES = [
   {
+    no: 20,
+    title: '{เมกาจิกิ|めかじき} ปลากระโทงดาบที่อุ่นลูกตาตัวเองได้',
+    ask: 'ปลาตัวเย็น แต่ทำไมต้องมีฮีตเตอร์อยู่ข้างลูกตา',
+    cover: 'img/ep-20.webp', length: '1:49', date: '28 ธ.ค. 2026',
+    refs: [
+      "Fritsches, K. A., Brill, R. W., & Warrant, E. J. (2005). Warm eyes provide superior vision in swordfishes. *Current Biology, 15*(1), 55–58. https://doi.org/10.1016/j.cub.2004.12.064",
+      "Kensaku. (2026, December 28). *Swordfish steak with compound butter and mash potato* [Facebook post]. https://www.facebook.com/share/p/1CHkcd8did/",
+      "Nakamura, I. (1985). *FAO species catalogue. Vol. 5. Billfishes of the world* (FAO Fisheries Synopsis No. 125, Vol. 5). FAO. https://www.fao.org/3/ac480e/ac480e00.htm",
+      "ぼうずコンニャクの市場魚貝類図鑑. (n.d.). *メカジキ*. https://www.zukan-bouz.com/syu/メカジキ",
+      "厚生労働省. (2010). *妊婦への魚介類の摂食と水銀に関する注意事項について (Q&A)*. https://www.mhlw.go.jp/content/000533682.pdf",
+      "宮城県. (2024). *みやぎ県政だより 令和6年11月・12月号*. https://www.pref.miyagi.jp/documents/54528/15.pdf",
+      "宮城県気仙沼地方振興事務所水産漁港部. (n.d.). *メカジキ*. https://www.pref.miyagi.jp/documents/16731/mar_mekajiki.pdf",
+      "新潟県佐渡地域振興局. (2019). *佐渡のお魚情報通信（メカジキ）*. https://www.pref.niigata.lg.jp/sec/sado_nourinsuisan/1356764870906.html",
+    ],
+    points: [
+      'อุ่นลูกตาไปทำไม แล้วอุ่นกว่าน้ำได้กี่องศา',
+      'แยกจากปลากระโทงแทงยังไง ดูที่ปาก เกล็ด และครีบท้อง',
+      'ที่ญี่ปุ่น ช่วงไหนที่มันเยอะเป็นพิเศษ',
+      'กินสเต๊กกระโทงดาบในกรุงเทพฯ ที่ร้าน Kensaku และข้อควรระวังของคนท้อง',
+    ],
+    en: {
+      title: '{Mekajiki|めかじき}, the swordfish that warms its own eyes',
+      ask: 'Why would a fish need a heater beside its eyes?',
+      points: [
+        'What warm eyes are for, and how much warmer than the water they get',
+        'Telling it from marlins: the bill, the scales and the pelvic fins',
+        'The months when it is extra fatty in Japan',
+        'Swordfish steak in Bangkok at Kensaku, and a caution for pregnant women',
+      ],
+    },
+    ja: {
+      title: '自分の目を温める魚、メカジキ',
+      ask: '魚の目の横に、なぜヒーターがある？',
+      points: [
+        '目を温める理由と、水温との差',
+        'マカジキ類との見分け方。吻、ウロコ、腹ビレ',
+        '日本で特に脂がのる時期',
+        'バンコクの「Kensaku」のメカジキステーキと、妊婦さんへの注意',
+      ],
+    },
+    links: {
+      facebook: 'https://www.facebook.com/reel/1177605271831163',
+      instagram: 'https://www.instagram.com/reel/Dhf7UWysNln/',
+      tiktok: 'https://www.tiktok.com/@subsakana/video/7724392189123513621',
+      youtube: 'https://www.youtube.com/shorts/U08Bje5abo4',
+    },
+  },
+  {
     no: 14,
     title: '{ฮามาจิ|はまち} กับ {บุริ|ぶり} คือปลาตัวเดียวกัน',
     ask: 'ปลาตัวเดียวกันแท้ๆ ทำไมในเมนูเรียกคนละชื่อ',
@@ -960,4 +1008,20 @@ const WORDS = [
   { th: 'คันบุริ', jp: '寒ぶり', d: 'บุริหน้าหนาว ไขมันเยอะ', ep: 14,
     en: { n: 'Kanburi', d: 'Winter buri, rich in fat' },
     ja: { d: '脂がのった冬のブリ', y: 'かんぶり' } },
+
+  { th: 'เมกาจิกิ', jp: 'めかじき', sci: 'Xiphias gladius', d: 'ปลากระโทงดาบ ปากแบนเหมือนใบดาบ อุ่นลูกตาตัวเองได้', ep: 20,
+    en: { n: 'Mekajiki', d: 'Swordfish. Its bill is flat like a blade, and it can warm its own eyes' },
+    ja: { d: '剣のように平たい吻を持ち、自分の目を温められる魚' } },
+  { th: 'คาจิกิ', jp: 'かじき', d: 'ชื่อรวมของปลาปากแหลมกลุ่มกระโทงดาบและกระโทงแทง', ep: 20,
+    en: { n: 'Kajiki', d: 'The general name for sharp-billed fish: swordfish and marlins' },
+    ja: { d: 'メカジキやマカジキ類など、くちばしの鋭い魚の総称' } },
+  { th: 'ปลากระโทงแทง', jp: 'マカジキ科', sci: 'วงศ์ Istiophoridae', d: 'ปากกลมเหมือนหอก มีเกล็ดและครีบท้อง คนละวงศ์กับเมกาจิกิ', ep: 20,
+    en: { n: 'Pla krathong thaeng (marlins)', d: 'A round bill like a spear, with scales and pelvic fins. A different family from mekajiki' },
+    ja: { d: '槍のように丸い吻で、ウロコと腹ビレがある。メカジキとは別の科', y: 'まかじきか' } },
+  { th: 'คาจิกิมากุโระ', jp: 'かじきまぐろ', d: 'ชื่อที่บางคนใช้เรียกเมกาจิกิ แต่ไม่ใช่ทูน่า', ep: 20,
+    en: { n: 'Kajiki-maguro', d: 'A name some people use for mekajiki, though it is not a tuna' },
+    ja: { d: 'メカジキをこう呼ぶ人もいるが、マグロではない' } },
+  { th: 'ฟุยุเมกะ', jp: '冬メカ', d: 'เมกาจิกิช่วงตุลาคมถึงมีนาคม มันเยอะเป็นพิเศษ', ep: 20,
+    en: { n: 'Fuyumeka', d: 'Mekajiki from October to March, extra fatty' },
+    ja: { d: '10月から3月の、特に脂がのったメカジキ', y: 'ふゆめか' } },
 ];

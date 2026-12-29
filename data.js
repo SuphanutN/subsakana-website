@@ -20,6 +20,55 @@ const BASE = 'https://suphanutn.github.io/subsakana-website/';
 
 const EPISODES = [
   {
+    no: 21,
+    title: '{ชิมะอาจิ|しまあじ} แปลว่า ลาย หรือ เกาะ',
+    ask: 'ปลาซูชิราคาแพงตัวนี้ ชื่อแปลได้ 2 อย่าง แบบไหนถูก',
+    cover: 'img/ep-21.webp', length: '1:42', date: '29 ธ.ค. 2026',
+    refs: [
+      "จันทร์ทิพย์ บรรลือเดช, ปวโรจน์ นรนารถตระกูล, นันทชัย บุญจร, ขวัญชัย ปานแก้ว, และ ภัคจุฑา เขมากรณ์. (2559). *ประเมินสภาวะทรัพยากรปลาข้างเหลือง (Selaroides leptolepis (Cuvier, 1833)) ในอ่าวไทย* (เอกสารวิชาการฉบับที่ 1/2559). กองวิจัยและพัฒนาประมงทะเล กรมประมง. https://www4.fisheries.go.th/local/file_document/20180205153953_1_file.pdf",
+      "DAIWA. (n.d.-a). *シマアジ*. 釣魚図鑑. https://www.daiwa.com/jp/column/fish_field_guide/sea/029",
+      "DAIWA. (n.d.-b). *シマアジ 前触れアタリの秘密?* Fish World. https://www.daiwa.com/jp/column/fishworld/shimaaji",
+      "Froese, R., & Pauly, D. (Eds.). (n.d.). *Pseudocaranx dentex*. FishBase. สืบค้น 29 ธันวาคม 2569, จาก https://fishbase.se/summary/1002",
+      "Honda釣り倶楽部. (n.d.). *シマアジの特徴*. 釣魚図鑑. https://www.honda.co.jp/fishing/picture-book/shimaaji/index.html",
+      "ぼうずコンニャク. (n.d.). *シマアジ*. 市場魚貝類図鑑. https://www.zukan-bouz.com/syu/シマアジ",
+      "愛媛県農林水産部水産局漁政課. (n.d.-a). *愛媛県の養殖業*. https://www.pref.ehime.jp/h37100/suisan_okoku_ehime/documents/sakanakun_flyer.pdf",
+      "愛媛県農林水産部水産局漁政課. (n.d.-b). *シマアジ*. FISHERIES KINGDOM EHIME. https://www.pref.ehime.jp/h37100/suisan_okoku_ehime/fish_shimaaji.html",
+      "東京都総務局三宅支庁産業課. (2022). *三宅島さかな図鑑* (第3版). https://www.soumu.metro.tokyo.lg.jp/14miyake/miyakehp/sakanaver2.pdf",
+    ],
+    points: [
+      'ชิมะ (縞) ที่แปลว่าลาย กับ ชิมะ (島) ที่แปลว่าเกาะ มาจากไหน',
+      'ดูยังไงว่าใช่ จุดดำที่ขอบเหงือก กับเกล็ดแข็งใกล้หาง',
+      'ปากที่ยืดเป็นกรวย และเหตุผลที่นักตกปลามักพลาดตัวนี้',
+      'ตัวจากฟาร์มกับตัวจากทะเลต่างกันยังไง และญาติของมันในบ้านเรา',
+    ],
+    en: {
+      title: '{Shima-aji|しまあじ}: does it mean “stripe” or “island”?',
+      ask: 'The name of this pricey sushi fish can be read two ways. Which is right?',
+      points: [
+        'Where shima (縞), “stripe”, and shima (島), “island”, come from',
+        'How to spot it: a black spot on the gill edge and hard scales near the tail',
+        'A mouth that stretches into a funnel, and why anglers often lose this fish',
+        'Farmed versus wild, and its relative in Thailand',
+      ],
+    },
+    ja: {
+      title: 'シマアジの「しま」は縞？それとも島？',
+      ask: '名前の由来は2つ。正しいのはどっち？',
+      points: [
+        '「縞」と「島」、2つの由来',
+        '見分け方。えらぶたの縁の黒い点と、尾の近くの硬いウロコ',
+        'じょうごのように伸びる口と、釣り人がよく逃げられる理由',
+        '養殖と天然の違い、そしてタイにいる仲間',
+      ],
+    },
+    links: {
+      facebook: 'https://www.facebook.com/reel/2682202105598553',
+      instagram: 'https://www.instagram.com/reel/Dhh2pMyBB1U/',
+      tiktok: 'https://www.tiktok.com/@subsakana/video/7724669930238463253',
+      youtube: 'https://www.youtube.com/shorts/usTRuZDbLug',
+    },
+  },
+  {
     no: 20,
     title: '{เมกาจิกิ|めかじき} ปลากระโทงดาบที่อุ่นลูกตาตัวเองได้',
     ask: 'ปลาตัวเย็น แต่ทำไมต้องมีฮีตเตอร์อยู่ข้างลูกตา',
@@ -1024,4 +1073,17 @@ const WORDS = [
   { th: 'ฟุยุเมกะ', jp: '冬メカ', d: 'เมกาจิกิช่วงตุลาคมถึงมีนาคม มันเยอะเป็นพิเศษ', ep: 20,
     en: { n: 'Fuyumeka', d: 'Mekajiki from October to March, extra fatty' },
     ja: { d: '10月から3月の、特に脂がのったメカジキ', y: 'ふゆめか' } },
+
+  { th: 'ชิมะอาจิ', jp: 'しまあじ', sci: 'Pseudocaranx dentex', d: 'อาจิที่กินดิบราคาแพง ชิมะแปลได้ทั้ง ลาย และ เกาะ', ep: 21,
+    en: { n: 'Shima-aji', d: 'White trevally, a pricey aji eaten raw. Shima can mean “stripe” or “island”' },
+    ja: { d: '刺身で食べる高級なアジ。「しま」は縞とも島ともいわれる' } },
+  { th: 'อาจิ', jp: 'あじ', sci: 'วงศ์ Carangidae', d: 'ชื่อที่ใช้เรียกปลาหลายตัวในวงศ์ปลาหางแข็ง', ep: 21,
+    en: { n: 'Aji', d: 'A name used for many fish in the jack family' },
+    ja: { d: 'アジ科の多くの魚に使われる名前' } },
+  { th: 'โอคามิ', jp: 'オオカミ', d: 'ชื่อแถวหมู่เกาะอิซุของชิมะอาจิตัวยักษ์ ออกเสียงเหมือนคำว่าหมาป่า', ep: 21,
+    en: { n: 'Okami', d: 'What the Izu Islands call a giant shima-aji. Sounds the same as “wolf”' },
+    ja: { d: '伊豆諸島での特大シマアジの呼び名。「狼」と同じ音' } },
+  { th: 'ปลาข้างเหลือง', jp: 'ホソヒラアジ', sci: 'Selaroides leptolepis', d: 'ญาติของชิมะอาจิในบ้านเรา วงศ์เดียวกัน ยาวราว 20 ซม. นิยมทำปลาหวาน', ep: 21,
+    en: { n: 'Yellowstripe scad', d: 'A Thai relative of shima-aji in the same family. About 20 cm long, eaten as sweet dried fish' },
+    ja: { d: 'タイにいるシマアジの仲間。体長20センチほどで、甘い干物にする' } },
 ];

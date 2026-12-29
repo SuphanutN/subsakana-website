@@ -20,6 +20,57 @@ const BASE = 'https://suphanutn.github.io/subsakana-website/';
 
 const EPISODES = [
   {
+    no: 17,
+    title: 'ปลากุ้ง 2 ตัว {โฮโบ|ほうぼう} กับ {คิโฮโบ|きほうぼう}',
+    ask: 'ปลาอะไร มีขา เดินบนพื้นทะเลเหมือนกุ้ง',
+    cover: 'img/ep-17.webp', length: '1:57', date: '29 ธ.ค. 2026',
+    refs: [
+      "DAIWA. (n.d.-a). *4コマ水産学「ホウボウ」編*. https://www.daiwa.com/dyfc/manabu/suisangaku/houbou/",
+      "DAIWA. (n.d.-b). [คอลัมน์เรื่องโฮโบ]. https://www.daiwa.com/jp/column/fishworld/houbou",
+      "Fricke, R., Eschmeyer, W. N., & Van der Laan, R. (Eds.). (n.d.). *Eschmeyer's catalog of fishes*. California Academy of Sciences. สืบค้น 28 ธันวาคม 2569, จาก https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=42525",
+      "Ngamniyom, A. (2020). Microstructures of barbels and bony plates of *Satyrichthys laticeps* (Actinopterygii: Peristediidae). *Journal of Fisheries, 8*(2), 850–853.",
+      "Satapoomin, U. (2011). The fishes of southwestern Thailand, the Andaman Sea – a review of research and a provisional checklist of species. *Phuket Marine Biological Center Research Bulletin, 70*, 29–77.",
+      "Tian, H., Xie, W., Li, M., & Yin, K. (2026). Walking fish. *Ocean-Land-Atmosphere Research*. https://doi.org/10.34133/olar.0172",
+      "Wongratana, T. (1982). Ichthyological observations made during the cruise of the “Nagasaki-Maru”, 1–14 November 1981. *Natural History Bulletin of the Siam Society, 30*(2), 105–124.",
+      "กระทรวงเกษตรและสหกรณ์. (2559). *ประกาศกระทรวงเกษตรและสหกรณ์ เรื่อง กำหนดชนิดสัตว์น้ำที่ห้ามนำเข้า ส่งออก หรือนำผ่านราชอาณาจักร พ.ศ. 2559*.",
+      "椎名まさと. (2025). *鎧をまとった頑丈な魚＜キホウボウ＞の食べ方を探る！* サカナト. https://sakanato.jp/15168/",
+      "東京都島しょ農林水産総合センター. (n.d.). *ホウボウ*. https://www.ifarc.metro.tokyo.lg.jp/archive/27,1049,55,227.html",
+      "和歌山県. (n.d.). *ホウボウ*. https://www.pref.wakayama.lg.jp/prefg/070100/syokuzai/index_d/fil/13houbou2_1.pdf",
+    ],
+    points: [
+      'ขาที่เห็น จริงๆ แล้วคืออะไร และแต่ละตัวมีกี่ขา',
+      'ครีบเขียวขอบฟ้าของโฮโบ กางไว้ทำอะไร และเสียงร้อง โบ โบ มาจากไหน',
+      'ปลากลุ่มคิโฮโบที่ใส่เกราะทั้งตัว และคลิปปี 2026 ที่มันเดินถอยหลังได้',
+      'ญาติของทั้งสองตัวในทะเลอันดามัน และปลาที่ชื่อว่า ปลามังกรแดง',
+    ],
+    en: {
+      title: 'Two “shrimp fish”: {houbou|ほうぼう} and {kihoubou|きほうぼう}',
+      ask: 'What fish has legs and walks the seabed like a shrimp?',
+      points: [
+        'What those “legs” really are, and how many each fish has',
+        'What houbou\'s green, blue-rimmed fins are for, and where its “bo-bo” sound comes from',
+        'The fully armored kihoubou group, and the 2026 video of one walking backward',
+        'Their relatives in the Andaman Sea, and a fish called the “red dragon fish”',
+      ],
+    },
+    ja: {
+      title: '足で歩く「エビ魚」2匹 ホウボウとキホウボウの仲間',
+      ask: '海底をエビのように歩く、足のある魚は何でしょう？',
+      points: [
+        '足に見えるものの正体と、それぞれの足の数',
+        'ホウボウの青いふちのひれは何のため？「ボーボー」という鳴き声はどこから？',
+        '全身が鎧のキホウボウの仲間と、後ろに歩く2026年の映像',
+        'アンダマン海にいる親戚と、「赤い龍の魚」と呼ばれる魚',
+      ],
+    },
+    links: {
+      facebook: 'https://www.facebook.com/reel/2331575557697206',
+      instagram: 'https://www.instagram.com/reel/DhiBy-WJlBM/',
+      tiktok: 'https://www.tiktok.com/@subsakana/video/7724229922373389588',
+      youtube: 'https://www.youtube.com/shorts/gBNJiaG94hM',
+    },
+  },
+  {
     no: 21,
     title: '{ชิมะอาจิ|しまあじ} แปลว่า ลาย หรือ เกาะ',
     ask: 'ปลาซูชิราคาแพงตัวนี้ ชื่อแปลได้ 2 อย่าง แบบไหนถูก',
@@ -1086,4 +1137,17 @@ const WORDS = [
   { th: 'ปลาข้างเหลือง', jp: 'ホソヒラアジ', sci: 'Selaroides leptolepis', d: 'ญาติของชิมะอาจิในบ้านเรา วงศ์เดียวกัน ยาวราว 20 ซม. นิยมทำปลาหวาน', ep: 21,
     en: { n: 'Yellowstripe scad', d: 'A Thai relative of shima-aji in the same family. About 20 cm long, eaten as sweet dried fish' },
     ja: { d: 'タイにいるシマアジの仲間。体長20センチほどで、甘い干物にする' } },
+
+  { th: 'โฮโบ', jp: 'ほうぼう', sci: 'Chelidonichthys spinosus', d: 'ปลามี 6 ขา ครีบเขียวขอบฟ้าเหมือนปีกผีเสื้อ ร้องเสียง โบ โบ', ep: 17,
+    en: { n: 'Houbou', d: 'A gurnard with six legs and green, blue-rimmed fins like butterfly wings. Makes a “bo-bo” sound' },
+    ja: { d: '足が6本。緑色に青いふちのひれは蝶の羽のよう。「ボーボー」と鳴く' } },
+  { th: 'คิโฮโบ', jp: 'きほうぼう', sci: 'วงศ์ Peristediidae', d: 'กลุ่มปลาทะเลลึก มี 4 ขา ใส่เกราะกระดูกทั้งตัว มีหนวดใต้คาง', ep: 17,
+    en: { n: 'Kihoubou', d: 'Armored searobins, a deep-sea group with four legs, bony armor all over and chin barbels' },
+    ja: { d: '深海にすむ仲間。足は4本で、全身が骨の鎧。あごの下にヒゲがある' } },
+  { th: 'ปลากุ้ง', d: 'ชื่อเล่นในคลิปของโฮโบกับคิโฮโบ เพราะมีขาเดินเหมือนกุ้ง', ep: 17,
+    en: { n: '“Shrimp fish”', d: 'Our nickname for houbou and kihoubou, because they walk on legs like a shrimp' },
+    ja: { n: 'エビ魚', d: 'ホウボウとキホウボウの仲間につけた、この動画でのあだ名。エビのように足で歩くから', y: 'えびざかな' } },
+  { th: 'ปลามังกรแดง', sci: 'Satyrichthys moluccensis', d: 'ชื่อไทยของปลาอีกตัวในบัญชีปลาทะเลอันดามัน', ep: 17,
+    en: { n: 'Pla mangkon daeng (red dragon fish)', d: 'The Thai name of another fish on the Andaman Sea checklist' },
+    ja: { n: '赤い龍の魚', d: 'アンダマン海の魚類リストにある魚のタイ名', y: 'あかいりゅうのさかな' } },
 ];

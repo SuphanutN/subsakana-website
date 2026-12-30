@@ -23,6 +23,53 @@ document.head.append(Object.assign(document.createElement('script'), { src: 'htt
 
 const EPISODES = [
   {
+    no: 26,
+    title: 'ปลาในทอดมันปลากราย เป็นญาติปลาตะพัด',
+    ask: 'คนญี่ปุ่นเรียกปลากรายว่าปลาดุก แต่จริงๆ เป็นญาติกับใคร',
+    cover: 'img/ep-26.webp', length: '1:13', date: '30 ธ.ค. 2026',
+    refs: [
+      "จิรวรรณ โรจนพรทิพย์. (2567). *ปลากราย ทำกินเองได้ไม่ยาก*. เทคโนโลยีชาวบ้าน. https://www.khaosod.co.th/technologychaoban/?p=251774",
+      "เวอร์จีเนีย เฉลิมชัยกิจ. (2548). *ลำดับเบสไซโทโครมบีและโครโมโซมของปลาสกุล Chitala (Teleostei: Notopteridae) ในประเทศไทย* [วิทยานิพนธ์ปริญญามหาบัณฑิต, จุฬาลงกรณ์มหาวิทยาลัย]. http://cuir.car.chula.ac.th/handle/123456789/66739",
+      "Froese, R., & Pauly, D. (Eds.). (n.d.). *Chitala ornata (Gray, 1831)*. FishBase. สืบค้น 30 ธ.ค. 2026, จาก https://fishbase.mnhn.fr/summary/27034",
+      "Froese, R., & Pauly, D. (Eds.). (n.d.). *Scleropages formosus (Müller & Schlegel, 1840)*. FishBase. สืบค้น 30 ธ.ค. 2026, จาก https://www.fishbase.se/summary/Scleropages-formosus",
+      "Hilton, E. J., & Lavoué, S. (2018). A review of the systematic biology of fossil and living bony-tongue fishes, Osteoglossomorpha (Actinopterygii: Teleostei). *Neotropical Ichthyology, 16*(3), e180031. https://doi.org/10.1590/1982-0224-20180031",
+      "トロピカ編集部. (2021). *面白い特徴を持つ熱帯魚！体型・習性がユニークで自宅飼育できる種類*. トロピカ. https://tropica.jp/2021/02/04/post-45110/",
+      "ぼうずコンニャク. (n.d.). *クラウンナイフフィッシュ (ナギナタナマズ)*. 市場魚貝類図鑑. https://www.zukan-bouz.com/syu/クラウンナイフフィッシュ",
+    ],
+    points: [
+      'ชื่อญี่ปุ่น นางินาตะนามาซึ มาจากง้าวญี่ปุ่นกับปลาดุก แต่มันไม่ใช่ปลาดุก',
+      'อยู่อันดับเดียวกับปลาตะพัด ชื่ออันดับแปลว่าลิ้นกระดูก และปลากรายมีฟันบนลิ้นจริงๆ',
+      'ญาติที่ใกล้กว่าตะพัด คือปลางวงช้างจากแอฟริกาที่ปล่อยไฟฟ้าอ่อนๆ ได้',
+      'พ่อปลากรายเฝ้าไข่บนตอไม้ใต้น้ำ และใช้หางโบกพัดน้ำให้ไข่',
+    ],
+    en: {
+      title: 'The fish in Thai fish cakes is related to the arowana',
+      ask: 'Japan calls pla krai a catfish. So who is it really related to?',
+      points: [
+        'Its Japanese name, naginata-namazu, means “polearm catfish”, but it isn\'t a catfish',
+        'It belongs to the same order as the arowana. The name means “bony tongue”, and pla krai has teeth on its tongue',
+        'An even closer relative: the elephantfishes of Africa, which give off weak electricity',
+        'Father pla krai guards eggs on sunken tree stumps and fans water over them with his tail',
+      ],
+    },
+    ja: {
+      title: 'タイの魚のすり身揚げの魚は、アロワナの仲間',
+      ask: 'ナギナタナマズはナマズではない。では、誰の仲間でしょう？',
+      points: [
+        '名前は「薙刀」と「ナマズ」から。でもナマズではありません',
+        'アロワナと同じアロワナ目。学名は「骨の舌」という意味で、本当に舌の上に歯があります',
+        'アロワナより近い親戚は、弱い電気を出すアフリカのエレファントフィッシュ',
+        '父親が水中の切り株に付いた卵を見張り、尾で水を送ります',
+      ],
+    },
+    links: {
+      facebook: 'https://www.facebook.com/reel/2373308650184550',
+      instagram: 'https://www.instagram.com/reel/Dhj0DMRODe-/',
+      tiktok: 'https://www.tiktok.com/@subsakana/video/7724952286904061202',
+      youtube: 'https://www.youtube.com/shorts/lFRAiLq16vQ',
+    },
+  },
+  {
     no: 17,
     title: 'ปลากุ้ง 2 ตัว {โฮโบ|ほうぼう} กับ {คิโฮโบ|きほうぼう}',
     ask: 'ปลาอะไร มีขา เดินบนพื้นทะเลเหมือนกุ้ง',
@@ -1153,4 +1200,13 @@ const WORDS = [
   { th: 'ปลามังกรแดง', sci: 'Satyrichthys moluccensis', d: 'ชื่อไทยของปลาอีกตัวในบัญชีปลาทะเลอันดามัน', ep: 17,
     en: { n: 'Pla mangkon daeng (red dragon fish)', d: 'The Thai name of another fish on the Andaman Sea checklist' },
     ja: { n: '赤い龍の魚', d: 'アンダマン海の魚類リストにある魚のタイ名', y: 'あかいりゅうのさかな' } },
+  { th: 'ปลากราย', jp: 'なぎなたなまず', sci: 'Chitala ornata', d: 'ปลาในทอดมันปลากราย ตัวแบน หลังโก่ง มีฟันบนลิ้น ชื่อญี่ปุ่นใช้เรียกทั้งกลุ่ม', ep: 26,
+    en: { n: 'Pla krai (clown featherback)', d: 'The fish in Thai pla krai fish cakes. Flat body, humped back and teeth on its tongue. The Japanese name covers the whole group' },
+    ja: { n: 'クラウンナイフフィッシュ', d: 'タイの魚のすり身揚げの魚。体は平たく、舌の上に歯がある。この仲間を日本ではナギナタナマズと呼ぶ' } },
+  { th: 'ปลาตะพัด', sci: 'Scleropages formosus', d: 'หรืออะโรวานา อยู่อันดับเดียวกับปลากราย พ่อปลาอมไข่ไว้ในปาก', ep: 26,
+    en: { n: 'Asian arowana', d: 'In the same order as pla krai. The father broods the eggs in his mouth' },
+    ja: { n: 'アジアアロワナ', d: 'クラウンナイフフィッシュと同じアロワナ目。父親が卵を口の中で守る' } },
+  { th: 'ปลางวงช้าง', sci: 'วงศ์ Mormyridae', d: 'ปลาแอฟริกา ญาติที่ใกล้ปลากรายกว่าตะพัด ปล่อยไฟฟ้าอ่อนๆ ไว้หาทางและสื่อสาร', ep: 26,
+    en: { n: 'Elephantfish', d: 'African fishes closer to pla krai than the arowana is. They use weak electricity to find their way and communicate' },
+    ja: { n: 'エレファントフィッシュ', d: 'アロワナよりも近い、アフリカの親戚。弱い電気で周囲を探り、仲間と交信する' } },
 ];

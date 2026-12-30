@@ -1,4 +1,4 @@
-/* การ์ดและเมนูบนหน้าแรก พาไปหน้าอควาเรียมขนฟู (reef/) ถ้าไฟล์นี้พัง หน้าเว็บส่วนอื่นยังใช้ได้ตามปกติ */
+/* การ์ดและเมนูบนหน้าแรก พาไปหน้าอควาเรียมขนฟู (repo subsakana-th/reef) ถ้าไฟล์นี้พัง หน้าเว็บส่วนอื่นยังใช้ได้ตามปกติ */
 (() => {
   const HOME = document.currentScript.src.replace(/reef\.js.*$/, '');   // โฟลเดอร์เดียวกับไฟล์นี้ ไม่พึ่ง BASE ใน data.js
   const T = {
@@ -6,7 +6,7 @@
     en: { nav: 'Play', h: 'Fluffy Aquarium', p: 'Every fish from our clips lives in the fish book. Let them into the tank, stroke them, feed them, tap one to find its episode, and take a photo to keep.', go: 'Play', s: '' },
     ja: { nav: '遊ぶ', h: 'ふわふわ水族館', p: '動画に出た魚はみんな「おさかな図鑑」に。水槽に入れて、なでて、エサをあげて、タップすればどの回の魚かわかります。写真も撮れます。', go: '遊んでみる', s: '' },
   };
-  const url = HOME + 'reef/', css = `
+  const url = 'https://subsakana-th.github.io/reef/', css = `
 .reef{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) 1fr;align-items:center;background:var(--sea);border-radius:20px;overflow:hidden;scroll-margin-top:24px}
 .reef .pic{display:block;align-self:stretch}.reef img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
 .reef .tx{padding:26px 36px 28px}

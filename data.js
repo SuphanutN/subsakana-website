@@ -18,7 +18,7 @@
 
 const BASE = 'https://suphanutn.github.io/subsakana-website/';
 
-/* การ์ดและเมนูพาไปหน้าโลกปะการัง (reef/) อยู่ใน reef.js ลบบรรทัดล่างนี้ถ้าไม่ต้องการให้ขึ้นหน้าแรก */
+/* การ์ดและเมนูพาไปหน้าอควาเรียมขนฟู (reef/) อยู่ใน reef.js ลบบรรทัดล่างนี้ถ้าไม่ต้องการให้ขึ้นหน้าแรก */
 document.head.append(Object.assign(document.createElement('script'), { src: 'https://suphanutn.github.io/subsakana-website/reef.js' }));
 
 const EPISODES = [

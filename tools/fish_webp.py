@@ -11,7 +11,7 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,director
 BG=(0x5F,0xB3,0xCF)
 SET="""()=>{const r=reef; r.shift.gx=r.shift.gy=r.shift.x=r.shift.y=0; r.step(.03); r.G.uFog.value.set(90,120); r.camera.clearViewOffset();
  r.scene.background=null; r.renderer.setClearColor(0x5FB3CF,1); r.scene.children.forEach(o=>{ if(!o.isLight) o.visible=false; });}"""
-ONE="""k=>{const r=reef,a=r.makeAnimal(k,1,0),S=a.K.S; a.pos.set(0,9,0); a.root.position.set(0,9,0); a.root.rotation.set(0,0,0); if(!['shrimp','clam'].includes(k))a.u.uSwim.value.set(1.2,.10,0,.6); if(k==='clam'){a.top.rotation.x=-1.05;a.open=1.05} a.lids?.forEach(l=>l.visible=false); r.scene.updateMatrixWorld(true);
+ONE="""k=>{const r=reef,a=r.makeAnimal(k,1,0),S=a.K.S; a.pos.set(0,9,0); a.root.position.set(0,9,0); a.root.rotation.set(0,0,0); if(!['shrimp','clam'].includes(k))a.u.uSwim.value.set(1.2,.10,0,.6); if(k==='clam'){a.top.rotation.x=-1.05;a.open=1.05} if(S?.wing)a.u.uPose.value.x=1; a.lids?.forEach(l=>l.visible=false); r.scene.updateMatrixWorld(true);
  const flat=S&&S.mode==='flat', c=r.camera, L=a.K.L*1.32+(S?.bill?.[0]||0)+(S?.lure?.[2]||0)*.4+((S?.tail?.[1]||.3)-.3)*.9, az=k==='clam'?.42:1.05, el=flat?.85:k==='clam'?.42:.16, d=Math.max(L,.9)*3.1;
  const cx=k==='clam'?0:(S?.bill?.[0]||0)*.45-((S?.tail?.[1]||.3)-.1)*.35; c.position.set(Math.sin(az)*Math.cos(el)*d,9+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d+cx); c.lookAt(0,9,cx); c.updateMatrixWorld(); r.draw(); a.root.visible=false; r.scene.remove(a.root); r.ANIMALS.splice(r.ANIMALS.indexOf(a),1);}"""
 with sync_playwright() as p:

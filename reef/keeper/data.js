@@ -32,16 +32,16 @@ export const FISH = {
     f: ['ปลาเก๋าตัวใหญ่ของญี่ปุ่น เริ่มชีวิตเป็นตัวเมีย พอโตแล้วบางตัวเปลี่ยนเป็นตัวผู้', 'A big Japanese grouper. It starts out female, and some turn male as they grow.', '日本の大型のハタ。はじめはメスで、大きくなるとオスに変わる個体がいます。'] },
 };
 
-/* ผู้ช่วย: at = ปลดล็อกเมื่อผ่านด่านนี้ */
+/* ผู้ช่วย: at = ผ่านด่านนี้แล้วพาไปด้วยได้ฟรี, cost = ราคาเรียกมาช่วยระหว่างด่าน (เรียกได้ทุกตัวตั้งแต่ด่านแรก) */
 export const HELPERS = {
-  seahorse: { at: 1,  n: ['ม้าน้ำ', 'Seahorse', 'タツノオトシゴ'], t: ['ว่ายเก็บเหรียญให้', 'Collects coins for you', 'コインを集めてくれる'], f: ['ตัวผู้เป็นฝ่ายอุ้มท้องและคลอดลูก', 'It is the male that carries the babies and gives birth.', 'おなかで赤ちゃんを育てて産むのはオスです。'] },
-  crab:     { at: 2,  n: ['ปูเสฉวน', 'Hermit crab', 'ヤドカリ'], t: ['โยนอาหารฟรีให้ปลาที่หิว', 'Tosses free food to hungry fish', 'おなかのすいた魚に無料でエサを投げる'], f: ['พอตัวโตขึ้นก็ต้องหาเปลือกหอยใบใหม่ที่ใหญ่กว่าเดิม', 'As it grows, it has to move into a bigger shell.', '体が大きくなると、もっと大きな貝殻に引っ越します。'] },
-  clam:     { at: 3,  n: ['หอยมือเสือ', 'Giant clam', 'シャコガイ'], t: ['สร้างไข่มุกให้แตะเก็บ ได้เหรียญก้อนโต', 'Makes pearls worth a big pile of coins', 'コインにかわる真珠を作る'], f: ['มีสาหร่ายจิ๋วอยู่ในเนื้อ คอยสังเคราะห์แสงสร้างอาหารให้', 'Tiny algae live inside its flesh and make food from sunlight.', '体の中に小さな藻がすみ、光合成で栄養を作ってくれます。'] },
-  shrimp:   { at: 5,  n: ['กุ้งพยาบาล', 'Cleaner shrimp', 'アカシマシラヒゲエビ'], t: ['ล้างคราบและปลอบปลาที่ตกใจ', 'Cleans dirty fish and calms scared ones', '汚れを落とし、おびえた魚をなだめる'], f: ['ปลาจะมาหยุดรอให้กุ้งกินปรสิตออกจากตัว', 'Fish line up and wait while it eats the parasites off them.', '魚は順番を待って、体の寄生虫を食べてもらいます。'] },
-  triton:   { at: 7,  n: ['หอยสังข์แตร', 'Giant triton', 'ホラガイ'], t: ['ไล่ดาวมงกุฎหนามออกจากปะการัง', 'Drives crown-of-thorns off the corals', 'オニヒトデをサンゴから追いはらう'], f: ['เป็นสัตว์ไม่กี่ชนิดที่ล่าดาวมงกุฎหนามโตเต็มวัยกินได้', 'One of the few animals that hunts adult crown-of-thorns starfish.', '大人のオニヒトデを食べる数少ない生きものです。'] },
-  jelly:    { at: 9,  n: ['แมงกะพรุน', 'Jellyfish', 'クラゲ'], t: ['ส่องแสงให้ปลาปล่อยเหรียญเร็วขึ้น', 'Its glow makes fish drop coins faster', '光で魚がコインを出すのを早める'], f: ['ไม่มีสมองและไม่มีหัวใจ', 'It has no brain and no heart.', '脳も心臓もありません。'] },
-  octopus:  { at: 11, n: ['หมึกยักษ์', 'Octopus', 'タコ'], t: ['พ่นหมึกให้ศัตรูหยุดนิ่ง', 'Inks enemies and stops them in their tracks', '墨をはいて敵の動きを止める'], f: ['มีหัวใจ 3 ดวง และเลือดสีฟ้า', 'It has three hearts and blue blood.', '心臓が3つあり、血は青い色です。'] },
-  dolphin:  { at: 14, n: ['โลมา', 'Dolphin', 'イルカ'], t: ['พุ่งผ่านแนว ชนศัตรูและกวาดเหรียญ', 'Dashes through, bumping enemies and sweeping up coins', '駆けぬけて敵にぶつかり、コインも集める'], f: ['เป็นสัตว์เลี้ยงลูกด้วยนม ต้องขึ้นมาหายใจที่ผิวน้ำ', 'It is a mammal and has to come up to breathe.', '哺乳類なので、息をするために水面へ上がります。'] },
+  seahorse: { at: 1,  cost: 250, n: ['ม้าน้ำ', 'Seahorse', 'タツノオトシゴ'], t: ['ว่ายเก็บเหรียญให้', 'Collects coins for you', 'コインを集めてくれる'], f: ['ตัวผู้เป็นฝ่ายอุ้มท้องและคลอดลูก', 'It is the male that carries the babies and gives birth.', 'おなかで赤ちゃんを育てて産むのはオスです。'] },
+  crab:     { at: 2,  cost: 250, n: ['ปูเสฉวน', 'Hermit crab', 'ヤドカリ'], t: ['โยนอาหารฟรีให้ปลาที่หิว', 'Tosses free food to hungry fish', 'おなかのすいた魚に無料でエサを投げる'], f: ['พอตัวโตขึ้นก็ต้องหาเปลือกหอยใบใหม่ที่ใหญ่กว่าเดิม', 'As it grows, it has to move into a bigger shell.', '体が大きくなると、もっと大きな貝殻に引っ越します。'] },
+  clam:     { at: 3,  cost: 350, n: ['หอยมือเสือ', 'Giant clam', 'シャコガイ'], t: ['สร้างไข่มุกให้แตะเก็บ ได้เหรียญก้อนโต', 'Makes pearls worth a big pile of coins', 'コインにかわる真珠を作る'], f: ['มีสาหร่ายจิ๋วอยู่ในเนื้อ คอยสังเคราะห์แสงสร้างอาหารให้', 'Tiny algae live inside its flesh and make food from sunlight.', '体の中に小さな藻がすみ、光合成で栄養を作ってくれます。'] },
+  shrimp:   { at: 5,  cost: 300, n: ['กุ้งพยาบาล', 'Cleaner shrimp', 'アカシマシラヒゲエビ'], t: ['ล้างคราบและปลอบปลาที่ตกใจ', 'Cleans dirty fish and calms scared ones', '汚れを落とし、おびえた魚をなだめる'], f: ['ปลาจะมาหยุดรอให้กุ้งกินปรสิตออกจากตัว', 'Fish line up and wait while it eats the parasites off them.', '魚は順番を待って、体の寄生虫を食べてもらいます。'] },
+  triton:   { at: 7,  cost: 350, n: ['หอยสังข์แตร', 'Giant triton', 'ホラガイ'], t: ['ไล่ดาวมงกุฎหนามออกจากปะการัง', 'Drives crown-of-thorns off the corals', 'オニヒトデをサンゴから追いはらう'], f: ['เป็นสัตว์ไม่กี่ชนิดที่ล่าดาวมงกุฎหนามโตเต็มวัยกินได้', 'One of the few animals that hunts adult crown-of-thorns starfish.', '大人のオニヒトデを食べる数少ない生きものです。'] },
+  jelly:    { at: 9,  cost: 400, n: ['แมงกะพรุน', 'Jellyfish', 'クラゲ'], t: ['ส่องแสงให้ปลาปล่อยเหรียญเร็วขึ้น', 'Its glow makes fish drop coins faster', '光で魚がコインを出すのを早める'], f: ['ไม่มีสมองและไม่มีหัวใจ', 'It has no brain and no heart.', '脳も心臓もありません。'] },
+  octopus:  { at: 11, cost: 700, n: ['หมึกยักษ์', 'Octopus', 'タコ'], t: ['พ่นหมึกให้ศัตรูหยุดนิ่ง', 'Inks enemies and stops them in their tracks', '墨をはいて敵の動きを止める'], f: ['มีหัวใจ 3 ดวง และเลือดสีฟ้า', 'It has three hearts and blue blood.', '心臓が3つあり、血は青い色です。'] },
+  dolphin:  { at: 14, cost: 900, n: ['โลมา', 'Dolphin', 'イルカ'], t: ['พุ่งผ่านแนว ชนศัตรูและกวาดเหรียญ', 'Dashes through, bumping enemies and sweeping up coins', '駆けぬけて敵にぶつかり、コインも集める'], f: ['เป็นสัตว์เลี้ยงลูกด้วยนม ต้องขึ้นมาหายใจที่ผิวน้ำ', 'It is a mammal and has to come up to breathe.', '哺乳類なので、息をするために水面へ上がります。'] },
 };
 
 /* ศัตรู: สิ่งที่ทำร้ายแนวปะการังจริง */
@@ -53,7 +53,34 @@ export const ENEMIES = {
   net:    { hp: 24, w: 124, v: 42, at: 13, n: ['อวนผี', 'Ghost net', 'ゴーストネット'], t: ['คลุมปลาทีละหลายตัว ช่วยไม่ทันปลาตาย', 'Traps several fish and kills them if you are slow', '何匹もつかまえる。助けないと死んでしまう'], f: ['อวนที่ถูกทิ้งยังจับสัตว์ทะเลต่อไปได้เอง ทั้งที่ไม่มีคนใช้', 'A lost net goes on catching animals with nobody there.', '捨てられた網は、だれも使っていなくても生きものをとり続けます。'] },
   heat:   { hp: 20, w: 104, v: 34, at: 17, n: ['ก้อนคลื่นร้อน', 'Heat puff', '熱波のかたまり'], t: ['ทำให้ปลาทั้งแนวหิวเร็วขึ้น', 'Makes the whole reef hungry faster', 'みんなのおなかがすくのを早める'], f: ['น้ำที่ร้อนกว่าปกตินานหลายสัปดาห์ทำให้ปะการังขับสาหร่ายออกจนกลายเป็นสีขาว', 'When water stays too warm for weeks, corals push out their algae and turn white.', '高い水温が何週間も続くと、サンゴは藻を失って白くなります。'] },
 };
-export const BOSS = { bag: ['พญาถุงยักษ์', 'The Great Bag', '大王レジ袋'], thorn: ['ราชินีดาวหนาม', 'Thorn Queen', 'オニヒトデの女王'], oil: ['เจ้าคราบดำ', 'Big Slick', '黒油大王'], net: ['เจ้าแห่งอวนผี', 'Master of Nets', 'ゴーストネットの主'], heat: ['สุริยันคลื่นร้อน', 'The Heatwave', '熱波の太陽'] };
+/* บอส: hp พลัง, w/h ขนาดบนจอ, v ความเร็ว, hold = ต้องแตะกี่ครั้งจึงปล่อยปลาที่จับไว้, kids ลูกน้อง, atk ท่าที่ใช้วนกันไป
+   ท่า: dash พุ่งชน, spikes ยิงหนามรอบตัว, rain ของตกจากข้างบน, suck ดูดปลากับเหรียญ, nova คลื่นกระแทกวงกว้าง */
+export const BOSS = {
+  bag:    { hp: 360,  w: 214, h: 350, v: 32, hold: 6,  kids: ['bag'],            atk: ['dash', 'suck'],           col: '#C2263B', n: ['พญาถุงยักษ์', 'The Great Bag', '大王レジ袋'], t: ['ครอบปลาทีละตัว พุ่งชน และดูดทุกอย่างเข้าปาก', 'Smothers fish one by one, charges, and sucks everything in', '魚をつかまえ、突進し、なんでも吸いこむ'] },
+  thorn:  { hp: 640,  w: 330, h: 204, v: 40, hold: 0,  kids: ['thorn'],          atk: ['spikes', 'dash'],         col: '#B23BA6', n: ['ราชินีดาวหนาม', 'Thorn Queen', 'オニヒトデの女王'], t: ['ยิงหนามรอบตัว แตะหนามให้แตกก่อนโดนปลาได้', 'Fires thorns all around. Tap a thorn to pop it before it hits', 'トゲを四方に飛ばす。トゲはタップでこわせる'] },
+  bottle: { hp: 900,  w: 218, h: 279, v: 60, hold: 0,  kids: ['bottle'],         atk: ['suck', 'spikes'],         col: '#2F9E77', n: ['จอมขวดเขมือบ', 'Guzzler', 'がぶのみボトル'], t: ['ดูดเหรียญไปเก็บไว้ในท้อง ชนะแล้วได้คืนทั้งหมด', 'Swallows your coins. Beat it to get them all back', 'コインを飲みこむ。倒せばぜんぶ返ってくる'] },
+  oil:    { hp: 1200,  w: 310, h: 265, v: 32, hold: 0,  kids: ['oil'],            atk: ['rain', 'nova'],           col: '#7B4FD0', n: ['เจ้าคราบดำ', 'Big Slick', '黒油大王'], t: ['ทำฝนน้ำมันตกใส่ปลา ปลาที่เลอะไม่ปล่อยเหรียญ', 'Rains oil on the fish. Dirty fish make no coins', '油の雨をふらせる。汚れた魚はコインを出さない'] },
+  can:    { hp: 1300, w: 330, h: 230, v: 46, hold: 0,  kids: ['bottle', 'bag'],  atk: ['dash', 'spikes', 'dash'], col: '#B3202C', n: ['ปูกระป๋องสนิม', 'Rust Claw', 'さびカニ缶'], t: ['พุ่งหนีบเร็วมาก และยิงเศษกระป๋อง', 'Charges fast with its claws and fires scraps of tin', '猛スピードで突進し、缶のかけらを飛ばす'] },
+  net:    { hp: 1600, w: 226, h: 370, v: 34, hold: 11, kids: ['net'],            atk: ['suck', 'nova'],           col: '#38C8AC', n: ['เจ้าแห่งอวนผี', 'Master of Nets', 'ゴーストネットの主'], t: ['คลุมปลาทีเดียวหลายตัว แตะรัวๆ ให้มันปล่อย', 'Nets several fish at once. Tap fast to make it let go', '何匹もまとめてつかまえる。連打で放させよう'] },
+  heat:   { hp: 1700, w: 290, h: 287, v: 32, hold: 0,  kids: ['heat', 'bag'],    atk: ['nova', 'rain', 'dash'],   col: '#F0551E', n: ['สุริยันคลื่นร้อน', 'The Heatwave', '熱波の太陽'], t: ['ปล่อยคลื่นร้อนเป็นวง ทั้งแนวหิวเร็วขึ้น', 'Sends out rings of heat and makes the whole reef hungry', '熱の輪を放ち、みんなのおなかがすく'] },
+  tide:   { hp: 2300, w: 330, h: 346, v: 38, hold: 0,  kids: ['oil', 'heat'],    atk: ['spikes', 'nova', 'suck', 'rain', 'dash'], col: '#E23B4E', n: ['อสูรน้ำแดง', 'The Red Tide', '赤潮の魔王'], t: ['บอสตัวสุดท้าย ใช้ได้ทุกท่า', 'The last boss. It knows every attack', '最後のボス。すべての技を使う'] },
+};
+/* บอสของแต่ละด่าน (นับด่านแรกเป็น 0) มาทีละตัวตามลำดับ และลำดับของศึกบอสรวด */
+export const BOSS_AT = { 3: ['bag'], 7: ['thorn'], 11: ['bottle', 'oil'], 15: ['can', 'net'], 19: ['heat', 'tide'] }, RUSH = ['bag', 'thorn', 'bottle', 'oil', 'can', 'net', 'heat', 'tide'];
+
+/* ฉากหลัง 10 แบบ เปลี่ยนแค่ภาพ ไม่เปลี่ยนกติกาของด่าน: haze สีน้ำที่คลุมตอนเล่น, sea สีพื้นก่อนภาพมา, dark = ฉากมืด */
+export const SCENES = {
+  blue:    { haze: '#69B9D2', sea: '#4FA5C0', n: ['ลานทรายฟู', 'Fluffy Flats', 'ふわふわ砂地'] },
+  sunset:  { haze: '#DDA2B6', sea: '#CE8AA3', n: ['สวนยามเย็น', 'Sunset Garden', '夕暮れの庭'] },
+  night:   { haze: '#1D2552', sea: '#1B2049', dark: 1, n: ['อ่าวกลางคืน', 'Night Bay', '夜の入り江'] },
+  cold:    { haze: '#8DB0C6', sea: '#6E93AE', n: ['ทะเลเหนือ', 'Northern Sea', '北の海'] },
+  hot:     { haze: '#EBB67F', sea: '#D99A63', n: ['แนวร้อน', 'Warm Reef', '熱いサンゴ礁'] },
+  kelp:    { haze: '#7CBB97', sea: '#4A9A83', n: ['ป่าสาหร่ายเคลป์', 'Kelp Forest', '海藻の森'] },
+  wreck:   { haze: '#5BA3AC', sea: '#3C8996', n: ['อ่าวเรือจม', 'Shipwreck Cove', '沈没船の入り江'] },
+  torii:   { haze: '#A9CCDC', sea: '#79B0C8', n: ['โทริอิใต้ทะเล', 'Sunken Torii', '海の鳥居'] },
+  crystal: { haze: '#3E3374', sea: '#382C66', dark: 1, n: ['ถ้ำคริสตัล', 'Crystal Cave', '水晶の洞窟'] },
+  volcano: { haze: '#5A2C3C', sea: '#472236', dark: 1, n: ['ภูเขาไฟใต้ทะเล', 'Undersea Volcano', '海底火山'] },
+};
 
 /* โซน: โซนละ 4 ด่าน ด่านสุดท้ายมีบอส */
 export const ZONES = [
@@ -78,11 +105,11 @@ export const LEVELS = [
   L(6, 11, 300, ['oil', 'bag'], 38, 660, ['yellow', 'blue', 'fugu']),
   L(6, 12, 300, ['oil', 'bottle', 'thorn'], 36, 490, ['chromis', 'fugu', 'nodoguro']),
   L(7, 12, 300, ['oil', 'bag', 'thorn'], 35, 540, ['clown', 'fugu', 'nodoguro']),
-  L(6, 13, 350, ['oil', 'bottle'], 35, 600, ['blue', 'fugu', 'nodoguro']),
+  L(6, 13, 350, ['oil', 'bottle'], 35, 650, ['blue', 'fugu', 'nodoguro']),
   L(6, 13, 350, ['net', 'bag'], 36, 620, ['yellow', 'nodoguro', 'hokke']),
   L(7, 13, 350, ['net', 'bottle', 'thorn'], 34, 600, ['chromis', 'fugu', 'hokke']),
   L(7, 14, 350, ['net', 'oil', 'bag'], 33, 640, ['blue', 'nodoguro', 'hokke']),
-  L(7, 14, 400, ['net', 'thorn'], 33, 700, ['fugu', 'nodoguro', 'hokke']),
+  L(7, 14, 400, ['net', 'thorn'], 33, 790, ['fugu', 'nodoguro', 'hokke']),
   L(7, 14, 400, ['heat', 'bag', 'bottle'], 33, 680, ['blue', 'hokke', 'kue']),
   L(8, 15, 400, ['heat', 'thorn', 'net'], 32, 740, ['fugu', 'nodoguro', 'kue']),
   L(8, 15, 450, ['heat', 'oil', 'net', 'bottle'], 30, 780, ['clown', 'hokke', 'kue']),
@@ -95,7 +122,7 @@ export const UPGRADES = {
   count: { cost: [100, 300, 800],        n: ['อาหารเพิ่ม', 'More food', 'エサの数'],    t: ['ให้พร้อมกันได้หลายเม็ด', 'Drop more at once', '一度にたくさんあげられる'] },
   brush: { cost: [200, 600, 1500, 3200], n: ['แปรงฟอง', 'Bubble brush', '泡ブラシ'],    t: ['ไล่ศัตรูแรงขึ้น', 'Scrub enemies harder', '敵を追いはらう力が上がる'] },
 };
-export const FOOD_MAX = [3, 5, 8, 14], BRUSH = [1.6, 3, 5, 8.5, 14], FILL = [45, 62, 85], GROW = [1, 1.5, 2.2];
+export const FOOD_MAX = [10, 14, 20, 30], BRUSH = [1.6, 3, 5, 8.5, 14], FILL = [45, 62, 85], GROW = [1, 1.5, 2.2];
 
 /* ความสำเร็จ: k = สถิติที่นับ, g = เป้า */
 export const ACH = [
@@ -117,11 +144,11 @@ export const T = {
   title: ['ผู้พิทักษ์แนวขนฟู', 'Fluffy Reef Keeper', 'ふわふわリーフの番人'],
   sub: ['เลี้ยงปลา เก็บเหรียญ ถักปะการังให้กลับมามีสี', 'Raise fish, gather coins and knit the reef back to life', '魚を育て、コインを集めて、サンゴを編みなおそう'],
   story: ['ผจญภัย', 'Adventure', 'ぼうけん'], cont: ['เล่นต่อ', 'Continue', 'つづきから'], endless: ['เฝ้าแนวไม่รู้จบ', 'Endless watch', 'エンドレス'], sprint: ['เก็บเหรียญ 5 นาที', 'Five-minute rush', '5分間チャレンジ'], rush: ['ศึกบอสรวด', 'Boss rush', 'ボスラッシュ'], tank: ['ตู้ของฉัน', 'My tank', 'わたしの水槽'],
-  endlessT: ['อยู่ให้นานที่สุด', 'Last as long as you can', 'どこまで守れるかな'], sprintT: ['เก็บให้ได้มากที่สุด', 'Gather as much as you can', 'できるだけたくさん集めよう'], rushT: ['บอส 5 ตัวติดกัน', 'Five bosses in a row', 'ボス5体と連戦'], tankT: ['เลี้ยงสบายๆ สะสมไข่มุก', 'A cosy tank that earns pearls', 'のんびり育てて真珠をためる'],
+  endlessT: ['อยู่ให้นานที่สุด', 'Last as long as you can', 'どこまで守れるかな'], sprintT: ['เก็บให้ได้มากที่สุด', 'Gather as much as you can', 'できるだけたくさん集めよう'], rushT: ['บอส 8 ตัวติดกัน', 'Eight bosses in a row', 'ボス8体と連戦'], tankT: ['เลี้ยงสบายๆ สะสมไข่มุก', 'A cosy tank that earns pearls', 'のんびり育てて真珠をためる'],
   book: ['สมุดทะเล', 'Sea book', '海の図鑑'], ach: ['ความสำเร็จ', 'Achievements', '実績'], set: ['ตั้งค่า', 'Settings', '設定'], how: ['วิธีเล่น', 'How to play', '遊び方'], back: ['กลับ', 'Back', 'もどる'], home: ['กลับอควาเรียมขนฟู', 'Back to Fluffy Aquarium', 'ふわふわ水族館へ'],
   locked: ['ผ่านด่าน {n} เพื่อปลดล็อก', 'Clear level {n} to unlock', 'ステージ{n}クリアで解放'], best: ['ดีที่สุด', 'Best', 'ベスト'], level: ['ด่าน', 'Level', 'ステージ'], boss: ['บอส', 'Boss', 'ボス'],
   goal: ['ถักปะการัง {n} ต้น', 'Knit {n} corals', 'サンゴを{n}株編む'], goalBoss: ['ถักปะการัง {n} ต้น แล้วสู้กับ{b}', 'Knit {n} corals, then face {b}', 'サンゴを{n}株編んで、{b}に勝つ'], par: ['ดาวดวงที่ 3: จบใน {t}', 'Third star: finish in {t}', '3つ目の星: {t}以内'], noLoss: ['ดาวดวงที่ 2: ไม่มีปลาตาย', 'Second star: no fish dies', '2つ目の星: 魚を1匹も死なせない'],
-  pick: ['เลือกผู้ช่วย ({a}/{b})', 'Choose helpers ({a}/{b})', 'なかまを選ぶ ({a}/{b})'], noHelp: ['ผ่านด่านแรกแล้วจะได้ผู้ช่วยตัวแรก', 'Clear level 1 to meet your first helper', 'ステージ1をクリアすると、なかまが来ます'], go: ['เริ่มเลย', 'Start', 'スタート'], foesT: ['ที่จะเจอ', 'You will meet', '出てくる敵'],
+  pick: ['เลือกผู้ช่วย ({a}/{b})', 'Choose helpers ({a}/{b})', 'なかまを選ぶ ({a}/{b})'], noHelp: ['ผ่านด่านแรกแล้วจะได้ผู้ช่วยตัวแรกฟรี ระหว่างนี้ใช้เหรียญเรียกผู้ช่วยในด่านได้', 'Clear level 1 to get your first free helper. You can also hire helpers with coins during a level', 'ステージ1をクリアすると最初のなかまが無料で来ます。ステージ中はコインで呼ぶこともできます'], go: ['เริ่มเลย', 'Start', 'スタート'], foesT: ['ที่จะเจอ', 'You will meet', '出てくる敵'],
   pause: ['พักก่อน', 'Paused', 'ポーズ'], resume: ['เล่นต่อ', 'Resume', 'つづける'], retry: ['เริ่มใหม่', 'Restart', 'やりなおす'], quit: ['ออกไปหน้าแรก', 'Save and leave', '保存して出る'], quitT: ['เกมเซฟไว้ให้แล้ว กลับมาเล่นต่อได้', 'Your game is saved. Come back any time.', 'ゲームは保存されます。いつでも続きから遊べます。'],
   win: ['แนวกลับมามีสีแล้ว', 'The reef is glowing again', 'サンゴに色がもどった'], lose: ['ปลาตายหมดแล้ว', 'All the fish are gone', '魚がいなくなってしまった'], loseT: ['ลองให้อาหารบ่อยขึ้น และรีบไล่ศัตรูก่อนถึงตัวปลา', 'Feed a little more often and scrub enemies before they reach the fish.', 'エサをこまめにあげて、敵は魚に届く前に追いはらおう。'], next: ['ด่านต่อไป', 'Next level', '次のステージ'], map: ['แผนที่', 'Map', 'マップ'], time: ['เวลา', 'Time', 'タイム'], lost: ['ปลาที่ตาย', 'Fish lost', '死んだ魚'], got: ['เหรียญที่เก็บได้', 'Coins gathered', '集めたコイン'], newHelper: ['ผู้ช่วยใหม่: {n}', 'New helper: {n}', '新しいなかま: {n}'], newFish: ['ปลาใหม่: {n}', 'New fish: {n}', '新しい魚: {n}'], newSlot: ['พาผู้ช่วยไปได้ {n} ตัวแล้ว', 'You can now bring {n} helpers', 'なかまを{n}匹連れていけるようになった'], score: ['คะแนน', 'Score', 'スコア'], over: ['จบรอบ', 'Round over', 'おしまい'], record: ['สถิติใหม่', 'New best', '新記録'], allDone: ['ครบทั้ง 20 ด่านแล้ว ขอบคุณที่ดูแลแนวปะการัง', 'All 20 levels cleared. Thank you for looking after the reef.', '全20ステージクリア。サンゴ礁を守ってくれてありがとう。'],
   warn: ['{n} กำลังมา', '{n} incoming', '{n}が来る'], bossWarn: ['{n} มาแล้ว แตะรัวๆ', '{n} is here. Tap fast!', '{n}が現れた！連打しよう'], hungry: ['{n} หิวแล้ว', '{n} is hungry', '{n}はおなかぺこぺこ'], eatenF: ['{n} ถูกกินไปแล้ว', '{n} was eaten', '{n}が食べられてしまった'], starved: ['{n} อดตายแล้ว', '{n} starved', '{n}は餓死してしまった'], poor: ['เหรียญไม่พอ', 'Not enough coins', 'コインが足りない'], full: ['อาหารในน้ำเต็มแล้ว', 'Enough food in the water', 'エサはもう十分'], max: ['เต็มแล้ว', 'Max', '最大'], knit: ['ถักเสร็จ 1 ต้น', 'One coral finished', '1株編めた'], eaten: ['ปะการังถูกกัด ต้องถักใหม่', 'A coral was eaten. Knit it again', 'サンゴが食べられた。もう一度編もう'], needT: ['ยังขาดด้าย', 'More thread needed', '糸が足りない'], saved: ['เซฟแล้ว', 'Saved', '保存しました'], fishFull: ['ปลาเต็มแนวแล้ว', 'The reef is full', '魚はもういっぱい'],
@@ -129,6 +156,10 @@ export const T = {
   tut1: ['ซื้อปลาตัวแรกที่แถบด้านล่าง', 'Buy your first fish from the bar below', '下のバーから最初の魚を買おう'], tut2: ['แตะในน้ำใกล้ๆ ปลาเพื่อให้อาหาร', 'Tap the water near the fish to feed it', '魚の近くをタップしてエサをあげよう'], tut3: ['ปลาโตแล้ว แตะเหรียญที่ลอยขึ้นมา', 'It has grown! Tap the coin floating up', '育ったね！うかんでくるコインをタップしよう'], tut4: ['เก็บด้ายให้ครบสี แล้วแตะปะการังสีขาว', 'Gather the colours shown, then tap the white coral', '必要な色の糸を集めて、白いサンゴをタップしよう'],
   pearls: ['ไข่มุก', 'pearls', '真珠'], away: ['ระหว่างที่ไม่อยู่ ปลาเก็บไข่มุกไว้ให้ {n} เม็ด', 'Your fish found {n} pearls while you were away', '留守の間に真珠が{n}個たまったよ'], addFish: ['เพิ่มปลา', 'Add a fish', '魚をふやす'], scene: ['ฉาก', 'Scene', '背景'], coat: ['ชุดสี', 'Coat', 'もよう'], rename: ['ตั้งชื่อ', 'Name', '名前'], bye: ['ปล่อยกลับทะเล', 'Release to the sea', '海に帰す'], byeQ: ['แตะอีกครั้งเพื่อยืนยัน', 'Tap again to confirm', 'もう一度タップで決定'], tankFull: ['ตู้เต็มแล้ว (12 ตัว)', 'The tank is full (12 fish)', '水槽はいっぱい (12匹)'], tankTip: ['แตะปลาเพื่อลูบและแต่งตัว', 'Tap a fish to stroke it and change its coat', '魚をタップしてなでたり着がえたりしよう'], poorP: ['ไข่มุกไม่พอ ได้จากการผ่านด่านและเก็บดาว', 'Not enough pearls. Earn them from levels and stars.', '真珠が足りない。ステージと星でもらえるよ。'],
   atLevel: ['ใช้ได้ในผจญภัยตั้งแต่ด่าน {n}', 'In Adventure from level {n}', 'ぼうけんではステージ{n}から'], meetAt: ['เจอครั้งแรกที่ด่าน {n}', 'First seen at level {n}', 'ステージ{n}で初登場'], skillT: ['สกิล', 'Skill', 'スキル'], doesT: ['ทำอะไร', 'What it does', 'すること'], statF: ['ราคา {c} เหรียญ โตเต็มวัยให้ {v} x 2 เหรียญ ทุก {s} วินาที ฟูฟ่องให้ x 3.4', 'Costs {c} coins. An adult gives {v} x 2 coins every {s} s, and x 3.4 at full fluff', '価格{c}コイン。大人は{s}秒ごとに{v}×2コイン、ふわふわ満開で×3.4'], statE: ['พลัง {h}', 'Health {h}', '体力{h}'],
+  hire: ['เรียกผู้ช่วย', 'Hire help', 'なかまを呼ぶ'], hireB: ['ผู้ช่วย', 'Helper', 'なかま'], hireT: ['เกมหยุดรออยู่ ผู้ช่วยที่เรียกจะอยู่จนจบด่านนี้', 'The game is paused. A hired helper stays until the level ends', 'ゲームは止まっています。呼んだなかまはステージの終わりまでいてくれます'], hired: ['{n} มาช่วยแล้ว', '{n} is here to help', '{n}が来てくれた'], here: ['อยู่ในทีมแล้ว', 'On your team', '参加中'], coins: ['เหรียญ', 'coins', 'コイン'],
+  swap: ['แนวเต็ม ปล่อย{n}กลับทะเล 1 ตัว', 'The reef was full, so one {n} went back to the sea', 'いっぱいなので、{n}を1匹海に帰した'],
+  and: [' และ', ' and ', 'と'], bg: ['ฉากหลัง', 'Background', '背景'], bgT: ['เปลี่ยนแค่ภาพ กติกาของด่านเหมือนเดิม', 'Changes the picture only. The level’s rules stay the same', '変わるのは見た目だけ。ステージのルールは同じです'], bgAuto: ['ตามด่าน', 'Match the level', 'ステージに合わせる'],
+  shield: ['โล่ขึ้นแล้ว จัดการลูกน้องก่อน', 'Shield up! Clear its helpers first', 'バリア発生！先に手下を倒そう'], shieldOff: ['โล่แตกแล้ว ลุยเลย', 'The shield is down. Go!', 'バリアが消えた！今だ'], rage: ['{n} โกรธแล้ว', '{n} is furious', '{n}が怒った'], stopIt: ['แตะรัวๆ ขัดท่า!', 'Tap fast to stop it!', '連打で止めよう！'], broke: ['ขัดท่าได้!', 'Stopped!', '止めた！'], freed: ['ปล่อยแล้ว!', 'Freed!', '助けた！'], bosses: ['บอส', 'Bosses', 'ボス'], bossAt: ['บอสด่าน {n}', 'Boss of level {n}', 'ステージ{n}のボス'], how5: ['บอสง้างท่าก่อนโจมตีทุกครั้ง แตะที่ตัวมันรัวๆ ให้ทันเพื่อขัดท่า ถ้ามีโล่ให้ไล่ลูกน้องก่อน', 'A boss winds up before every attack. Tap it fast to stop the attack. If it has a shield, clear its helpers first.', 'ボスは攻撃の前に力をためる。急いで連打すれば止められる。バリアがあるときは、先に手下を追いはらおう。'],
   fishes: ['ปลา', 'Fish', '魚'], helpers: ['ผู้ช่วย', 'Helpers', 'なかま'], foes: ['สิ่งที่ทำร้ายทะเล', 'What harms the sea', '海を傷つけるもの'], watch: ['ดูคลิปของช่อง', 'Watch our clip', '動画を見る'], unknown: ['ยังไม่เคยเจอ', 'Not met yet', 'まだ会っていない'],
   lang: ['ภาษา', 'Language', '言語'], sound: ['เสียงเอฟเฟกต์', 'Sound effects', '効果音'], music: ['เพลง', 'Music', '音楽'], on: ['เปิด', 'On', 'オン'], off: ['ปิด', 'Off', 'オフ'],
   admin: ['โหมดแอดมิน', 'Admin mode', '管理者モード'], adminT: ['ปลดล็อกทุกด่าน ปลา ผู้ช่วย และโหมด ใช้เซฟแยก ไม่กระทบเกมจริง', 'Unlocks every level, fish, helper and mode. It has its own save, so your real game is safe.', 'すべてのステージ・魚・なかま・モードを解放。専用のセーブなので本編には影響しません。'], adminC: ['รหัสแอดมิน', 'Admin code', '管理者コード'], adminGo: ['เปิดใช้', 'Turn on', 'オンにする'], adminOff: ['ออกจากโหมดแอดมิน', 'Leave admin mode', '管理者モードを終了'], adminBad: ['รหัสไม่ถูกต้อง', 'Wrong code', 'コードが違います'], adminAcc: ['อยู่ในโหมดแอดมิน ออกก่อนจึงจะล็อกอินได้', 'Leave admin mode to log in', 'ログインするには管理者モードを終了してください'],

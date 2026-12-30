@@ -2,9 +2,9 @@
 (() => {
   const HOME = document.currentScript.src.replace(/reef\.js.*$/, '');   // โฟลเดอร์เดียวกับไฟล์นี้ ไม่พึ่ง BASE ใน data.js
   const T = {
-    th: { nav: 'เล่นกับปลา', h: 'แนวปะการังขนฟู', p: 'ลูบปลา ลากปะการัง ให้อาหาร แล้วรอดูตอนกลางคืนที่ทุกตัวหลับ', go: 'เข้าไปเล่น', s: 'หน้าเล่นเป็นภาษาอังกฤษ' },
-    en: { nav: 'Play', h: 'The plush reef', p: 'Stroke the fish, move the corals, feed everyone, then stay for the night when they all fall asleep.', go: 'Play with the reef', s: '' },
-    ja: { nav: '遊ぶ', h: 'ふわふわのサンゴ礁', p: '魚をなでたり、サンゴを動かしたり、エサをあげたり。夜になるとみんな眠ります。', go: '遊んでみる', s: 'ゲーム画面は英語です' },
+    th: { nav: 'เล่นกับปลา', h: 'แนวปะการังขนฟู', p: 'ลูบปลา ลากปะการัง ให้อาหาร แล้วรอดูตอนกลางคืนที่ทุกตัวหลับ มีชิมะฮอกเกะจากทะเลเหนือมาเยี่ยมด้วย', go: 'เข้าไปเล่น', s: 'หน้าเล่นเป็นภาษาอังกฤษ' },
+    en: { nav: 'Play', h: 'The plush reef', p: 'Stroke the fish, move the corals, feed everyone, then stay for the night when they all fall asleep. A shima hokke is visiting from the cold north.', go: 'Play with the reef', s: '' },
+    ja: { nav: '遊ぶ', h: 'ふわふわのサンゴ礁', p: '魚をなでたり、サンゴを動かしたり、エサをあげたり。夜になるとみんな眠ります。北の海からしまほっけも遊びに来ています。', go: '遊んでみる', s: 'ゲーム画面は英語です' },
   };
   const url = HOME + 'reef/', css = `
 .reef{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) 1fr;align-items:center;background:var(--sea);border-radius:20px;overflow:hidden;scroll-margin-top:24px}

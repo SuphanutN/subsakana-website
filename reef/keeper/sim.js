@@ -1,6 +1,6 @@
 /* กติกาและการเคลื่อนไหวทั้งหมดของด่าน ไม่ยุ่งกับการวาดหรือปุ่ม
    สถานะของด่าน (g) เป็นข้อมูลล้วนๆ จึงเซฟกลางด่านแล้วเล่นต่อได้ */
-import { FISH, HELPERS, ENEMIES, ZONES, LEVELS, UPGRADES, FOOD_MAX, BRUSH, FILL, GROW } from './data.js';
+import { FISH, HELPERS, ENEMIES, ZONES, LEVELS, UPGRADES, FOOD_MAX, BRUSH, FILL, GROW } from './data.js?v=3';
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 export const STAGE = [.52, .76, 1, 1.12], MEALS = [2, 6, 13], MULT = [0, 1, 2, 3.4];
@@ -38,7 +38,7 @@ export function makeSim(world, ev) {
     },
     upgrade(g, k) { const c = upCost(g, k); if (c === undefined || g.done) return false; if (g.cash < c) { ev('poor'); return false; } g.cash -= c; g.up[k]++; ev('upgrade', { k }); return true; },
     feed(g, x, y, free) {
-      if (g.done) return false; if (!free) { if (g.food.filter(f => !f.free).length >= FOOD_MAX[g.up.count]) { ev('full'); return false; } if (g.cash < 2) { ev('poor'); return false; } g.cash -= 2; }
+      if (g.done) return false; if (!free) { if (g.food.filter(f => !f.free).length >= FOOD_MAX[g.up.count]) { ev('full'); return false; } }
       g.food.push({ x: clamp(x, 20, world.W - 20), y: clamp(y, world.top, world.floor - 20), q: g.up.food, free: !!free, ph: rnd(6), t: 0 }); ev('drop', { x, y }); return true;
     },
     take(g, p) { if (p.got) return; p.got = 1; g.cash += p.v; g.gained += p.v; if (p.th) g.thread[p.th] = (g.thread[p.th] ?? 0) + p.n; ev('collect', p); },
@@ -54,15 +54,16 @@ export function makeSim(world, ev) {
       const cash = e.boss ? 250 + 150 * (g.bossN ?? 0) : e.small ? 8 : Math.round(ENEMIES[e.k].hp * 1.6); g.puffs.push({ x: e.x, y: e.y, v: cash, th: null, n: 0, t: 0, ph: rnd(6), big: 1 });
       if (e.stole) for (const p of e.stole) g.puffs.push({ ...p, x: e.x + rnd(-40, 40), y: e.y + rnd(-30, 30), t: 0, got: 0 });
       if (e.k === 'oil' && !e.small && !e.boss) for (const s of [-1, 1]) S.spawn(g, 'oil', { x: e.x + s * 40, y: e.y, small: true, kx: s * 160 });
-      if (e.boss) { g.boss = 2; g.bossN++; for (const o of g.foes) if (!o.dead && o !== e) { o.dead = true; for (const id of o.held ?? []) { const f = g.fish.find(q => q.id === id); if (f) f.held = 0; } ev('pop', o); } }
+      if (e.boss) { if (!e.extra) { g.boss = 2; g.bossN++; } for (const o of g.foes) if (!o.dead && o !== e) { o.dead = true; for (const id of o.held ?? []) { const f = g.fish.find(q => q.id === id); if (f) f.held = 0; } ev('pop', o); } }
       ev(e.boss ? 'bossDown' : 'kill', { x: e.x, y: e.y, k: e.k });
     },
     spawn(g, k, o = {}) {
       const E = ENEMIES[k], boss = !!o.boss, side = Math.random() < .5 ? -1 : 1, hard = g.mode === 'endless' ? 1 + g.wave * .16 : g.mode === 'story' ? 1 + g.n * .06 : g.mode === 'rush' ? 1.1 : 1;
       const hp = boss ? BOSS_HP[k] * (g.mode === 'rush' ? 1.15 : 1) : E.hp * hard * (o.small ? .4 : 1), w = E.w * (boss ? 2.5 : o.small ? .62 : 1);
-      const e = { id: g.id++, k, hp, max: hp, w, boss, small: o.small, x: o.x ?? (side < 0 ? -w * .4 : world.W + w * .4), y: o.y ?? (k === 'thorn' ? world.floor : k === 'net' ? world.top - 30 : rnd(world.top + 80, world.floor - 160)), dir: -side, ph: rnd(6), t: 0, kx: o.kx ?? 0, ky: 0, stun: 0, cd: boss ? 6 : 0, held: [] };
+      const e = { id: g.id++, k, hp, max: hp, w, boss, small: o.small, x: o.x ?? (side < 0 ? -w * .4 : world.W + w * .4), y: o.y ?? (k === 'thorn' ? world.floor : k === 'net' ? world.top - 30 : rnd(world.top + 80, world.floor - 160)), dir: -side, ph: rnd(6), t: 0, kx: o.kx ?? 0, ky: 0, stun: 0, cd: boss ? 6 : 0, held: [], extra: o.extra };
       if (k === 'net' && !boss && o.x === undefined) e.x = rnd(world.W * .2, world.W * .8); if (boss) { e.x = side < 0 ? -w * .5 : world.W + w * .5; e.y = k === 'thorn' ? world.floor : world.H * .42; } g.foes.push(e); return e;
     },
+    end: (g, how) => end(g, how),
     step(g, dt) {
       if (g.done) { move(g, dt, true); return; } g.t += dt; waves(g, dt); move(g, dt); helpers(g, dt); check(g);
     },
@@ -95,9 +96,10 @@ export function makeSim(world, ev) {
     for (const f of g.fish) {
       const F = FISH[f.k], s = STAGE[f.st], r = F.w * s * .5; f.ph += dt * (4 + Math.hypot(f.vx, f.vy) * .045); f.shrimpT = Math.max(0, (f.shrimpT ?? 0) - dt); f.puff = Math.max(0, f.puff - dt); f.scare = Math.max(0, (f.scare ?? 0) - dt); f.nib = Math.max(0, (f.nib ?? 0) - dt); f.grow = Math.max(0, (f.grow ?? 0) - dt); f.dirty = Math.max(0, f.dirty - dt); if (!f.held) f.calm = Math.min(100, f.calm + 5 * dt);
       if (!calm) f.food -= dt * 1.75 * F.hungry * slow * heat;
-      if (f.gone) { f.vx = lerp(f.vx, f.dir * 190, dt * 2); f.vy = lerp(f.vy, -40, dt); f.x += f.vx * dt; f.y += f.vy * dt; continue; }
-      if (f.food <= 0) { f.food = 0; f.leave += dt; if (!f.told) { f.told = 1; ev('hungry', { k: f.k }); } if (f.leave > LEAVE) { flee(g, f); continue; } } else { f.leave = Math.max(0, f.leave - dt * 2); f.told = 0; }
-      if (f.calm <= 0) { flee(g, f); continue; }
+      if (f.gone) { f.end = (f.end ?? 0) + dt; if (f.dead === 'eaten') { const e = g.foes.find(e => e.id === f.by && !e.dead); if (e) { f.x = lerp(f.x, e.x, dt * 9); f.y = lerp(f.y, e.y, dt * 9); } } else { f.y = Math.max(top + 8, f.y - 34 * dt); f.x += Math.sin(f.end * 2) * 8 * dt; } continue; }
+      if (g.god) { f.calm = 100; f.food = Math.max(f.food, 80); }
+      if (f.food <= 0) { f.food = 0; f.leave += dt; if (!f.told) { f.told = 1; ev('hungry', { k: f.k }); } if (f.leave > LEAVE) { die(g, f, 'starve'); continue; } } else { f.leave = Math.max(0, f.leave - dt * 2); f.told = 0; }
+      if (f.calm <= 0) { die(g, f, 'eaten'); continue; }
       if (f.held) { f.vx *= .9; f.vy *= .9; continue; }
       // จะไปไหนต่อ
       let gx = f.tx, gy = f.ty, sp = 34 + F.w * .12; f.tt -= dt;
@@ -116,7 +118,7 @@ export function makeSim(world, ev) {
         f.shed -= dt * k; if (f.shed <= 0) { f.shed = F.every * rnd(.88, 1.12); g.puffs.push({ x: f.x - f.dir * r * .3, y: f.y - r * .4, v: Math.round(F.val * MULT[f.st]), th: F.thread, n: f.st === 3 ? 2 : 1, t: 0, ph: rnd(6) }); ev('shed', f); }
       }
     }
-    g.fish = g.fish.filter(f => !(f.gone && (f.x < -220 || f.x > W + 220 || f.y < -200)));
+    g.fish = g.fish.filter(f => !(f.gone && f.end > (f.dead === 'eaten' ? .55 : 4.5)));
     const drift = zoneIs(g, 'sunset') ? 26 : 0;
     for (const q of g.food) { q.t += dt; q.x += (Math.sin(q.t * 2 + q.ph) * 9 + drift) * dt; q.y += 44 * dt; if (q.y > floor + 8) { q.y = floor + 8; q.rest = (q.rest ?? 0) + dt; } }
     g.food = g.food.filter(q => !q.eaten && !(q.rest > 3.5) && q.x < W + 20);
@@ -129,10 +131,14 @@ export function makeSim(world, ev) {
     f.food = Math.min(100, f.food + FILL[q]); f.nib = .45; f.leave = 0; const slow = zoneIs(g, 'cold') && f.k !== 'hokke' ? .7 : 1; f.meals += GROW[q] * slow * (f.k === 'blue' ? 1.6 : 1); ev('eat', f);
     if (f.st < 3 && f.meals >= MEALS[f.st]) { f.st++; f.grow = 1; f.shed = Math.min(f.shed, 3); ev('grow', f); }
   }
-  function flee(g, f) { f.gone = 1; f.held = 0; f.dir = f.x < world.W / 2 ? -1 : 1; g.lost++; ev('left', { k: f.k, x: f.x, y: f.y }); }
+  /* ปลาตาย: eaten = ถูกศัตรูกลืน, starve = อดอาหาร */
+  function die(g, f, how) {
+    if (g.god || f.gone) return; const e = how === 'eaten' && g.foes.filter(e => !e.dead).sort((a, b) => (b.held?.includes(f.id) ? 1e6 : 0) - (a.held?.includes(f.id) ? 1e6 : 0) || dist(a, f) - dist(b, f))[0];
+    f.gone = 1; f.dead = how; f.end = 0; f.held = 0; g.lost++; if (e) { f.by = e.id; e.held = (e.held ?? []).filter(i => i !== f.id); e.full = e.boss ? 1.2 : 2.6; e.gulp = .4; } ev('died', { k: f.k, x: f.x, y: f.y, how });
+  }
 
   function foe(g, e, dt, calm) {
-    const { W, top, floor } = world, live = g.fish.filter(f => !f.gone); e.t += dt; e.hurt = Math.max(0, (e.hurt ?? 0) - dt); e.x += e.kx * dt; e.y += e.ky * dt; e.kx *= Math.exp(-5 * dt); e.ky *= Math.exp(-5 * dt); if (calm) return; if (e.stun > 0) { e.stun -= dt; return; }
+    const { W, top, floor } = world, live = g.fish.filter(f => !f.gone); e.t += dt; e.hurt = Math.max(0, (e.hurt ?? 0) - dt); e.x += e.kx * dt; e.y += e.ky * dt; e.kx *= Math.exp(-5 * dt); e.ky *= Math.exp(-5 * dt); if (calm) return; if (e.stun > 0) { e.stun -= dt; return; } e.gulp = Math.max(0, (e.gulp ?? 0) - dt); if (e.full > 0 && !e.held.length) { e.full -= dt; return; }
     const go = (x, y, v) => { const d = Math.hypot(x - e.x, y - e.y) || 1; e.x += (x - e.x) / d * Math.min(v * dt, d); e.y += (y - e.y) / d * Math.min(v * dt, d); if (Math.abs(x - e.x) > 4) e.dir = Math.sign(x - e.x); return d; }, v = ENEMIES[e.k].v * (e.boss ? .62 : 1), near = (l = live) => l.filter(f => !f.held).sort((a, b) => dist(a, e) - dist(b, e))[0];
     for (const f of live) if (f.k === 'fugu' && f.st > 0 && dist(f, e) < e.w * .5 + 46) { f.puff = 1.5; if (!e.boss) { const a = Math.atan2(e.y - f.y, e.x - f.x); e.kx += Math.cos(a) * 460 * dt; e.ky += Math.sin(a) * 460 * dt; e.hp -= dt * 1.5; if (e.hp <= 0) return S.kill(g, e); } }
     if (e.boss) {
@@ -141,23 +147,23 @@ export function makeSim(world, ev) {
     if (e.k === 'thorn') {
       const c = g.corals.filter(c => c.on).map(c => ({ c, p: world.coral(c.i) })).sort((a, b) => Math.abs(a.p.x - e.x) - Math.abs(b.p.x - e.x))[0];
       if (c && !e.boss) { if (Math.abs(c.p.x - e.x) > 26 && e.y > floor - 6) { go(c.p.x, floor, v); } else if (go(c.p.x, c.p.y, v * 1.1) < 10) { c.c.hp -= dt / 13; e.eat = 1; if (c.c.hp <= 0) { c.c.on = false; c.c.hp = 1; for (const k in c.c.need) c.c.need[k] = Math.max(2, Math.ceil(c.c.need[k] * .6)); e.away = 1; ev('eaten', { i: c.c.i, x: c.p.x, y: c.p.y }); } } else e.eat = 0; }
-      else { e.tx ??= W * .5; if (go(e.tx, floor, v) < 12) e.tx = rnd(W * .15, W * .85); for (const f of live) if (dist(f, e) < e.w * .5) startle(g, f, 26 * dt); if (!e.boss && e.t > 45) e.away = 1; }
+      else { const f = e.boss && near(); if (f) go(f.x, Math.max(f.y, floor - 300), v * 1.9); else { e.tx ??= W * .5; if (go(e.tx, floor, v) < 12) e.tx = rnd(W * .15, W * .85); } for (const f of live) if (dist(f, e) < e.w * .5) startle(g, f, 26 * dt); if (!e.boss && e.t > 45) e.away = 1; }
       return;
     }
     if (e.k === 'bottle') {
       const p = g.puffs.filter(p => !p.got).sort((a, b) => dist(a, e) - dist(b, e))[0]; e.stole ??= []; if (e.stole.length >= 6 || e.t > 50) { go(W * (e.x < W / 2 ? -.2 : 1.2), e.y, v * 1.3); if (e.x < -60 || e.x > W + 60) e.away = 1; return; }
-      if (p) { if (go(p.x, p.y, v) < e.w * .42) { p.got = 9; e.stole.push({ v: p.v, th: p.th, n: p.n, ph: p.ph, big: p.big }); e.gulp = .3; ev('steal', e); } } else go(W * .5 + Math.sin(e.t * .5) * W * .3, top + 150 + Math.sin(e.t) * 60, v * .6); e.gulp = Math.max(0, (e.gulp ?? 0) - dt); return;
+      if (p) { if (go(p.x, p.y, v) < e.w * .42) { p.got = 9; e.stole.push({ v: p.v, th: p.th, n: p.n, ph: p.ph, big: p.big }); e.gulp = .3; ev('steal', e); } } else go(W * .5 + Math.sin(e.t * .5) * W * .3, top + 150 + Math.sin(e.t) * 60, v * .6); return;
     }
-    if (e.k === 'heat') { e.tx ??= W * .5; e.ty ??= top + 170; if (go(e.tx, e.ty, v) < 14) { e.tx = rnd(W * .15, W * .85); e.ty = rnd(top + 90, floor - 140); } for (const f of live) if (dist(f, e) < e.w * .55 + 20) startle(g, f, (e.boss ? 24 : 13) * dt); return; }
+    if (e.k === 'heat') { const f = near(); if (f) go(f.x, f.y, v * 1.25); else go(W / 2, top + 170, v); for (const f of live) if (dist(f, e) < e.w * .55 + 20) startle(g, f, (e.boss ? 28 : 17) * dt); return; }
     if (e.k === 'net') {
-      if (e.held.length) { e.y = Math.min(e.y + 9 * dt, floor - 70); for (const [i, id] of e.held.entries()) { const f = g.fish.find(q => q.id === id); if (!f || f.gone) continue; const a = i / e.held.length * 6.28 + e.t * .6; f.x = lerp(f.x, e.x + Math.cos(a) * e.w * .22, dt * 5); f.y = lerp(f.y, e.y + Math.sin(a) * e.w * .2, dt * 5); f.calm -= 6.5 * dt; f.scare = .3; } e.held = e.held.filter(id => g.fish.some(q => q.id === id && !q.gone)); return; }
+      if (e.held.length) { e.y = Math.min(e.y + 9 * dt, floor - 70); for (const [i, id] of e.held.entries()) { const f = g.fish.find(q => q.id === id); if (!f || f.gone) continue; const a = i / e.held.length * 6.28 + e.t * .6; f.x = lerp(f.x, e.x + Math.cos(a) * e.w * .22, dt * 5); f.y = lerp(f.y, e.y + Math.sin(a) * e.w * .2, dt * 5); f.calm -= (e.boss ? 13 : 10 + (g.n ?? 5) * .25) * dt; f.scare = .3; } e.held = e.held.filter(id => g.fish.some(q => q.id === id && !q.gone)); return; }
       const f = near(); if (f) go(f.x, f.y, v); else go(W / 2, floor - 90, v); const inn = live.filter(q => !q.held && !(q.k === 'fugu' && q.st > 0) && dist(q, e) < e.w * .62); if (f && dist(f, e) < e.w * .32) for (const q of inn.slice(0, e.boss ? 5 : 3)) { q.held = 1; e.held.push(q.id); ev('trap', q); } return;
     }
     if (e.k === 'bag') {
-      const h = e.held[0] && g.fish.find(q => q.id === e.held[0] && !q.gone); if (h) { h.x = lerp(h.x, e.x, dt * 6); h.y = lerp(h.y, e.y, dt * 6); h.calm -= (e.boss ? 14 : 9) * dt; h.scare = .3; e.y -= 8 * dt; e.y = Math.max(e.y, top + 60); if (h.calm < 2) e.held = []; return; } e.held = [];
+      const h = e.held[0] && g.fish.find(q => q.id === e.held[0] && !q.gone); if (h) { h.x = lerp(h.x, e.x, dt * 6); h.y = lerp(h.y, e.y, dt * 6); h.calm -= (e.boss ? 24 : 15 + (g.n ?? 5) * .4) * dt; h.scare = .3; e.y -= 8 * dt; e.y = Math.max(e.y, top + 60); return; } e.held = [];
       const f = near(live.filter(q => !(q.k === 'fugu' && q.st > 0))); if (!f) { go(W / 2 + Math.sin(e.t) * 200, top + 200, v * .6); return; } go(f.x, f.y + Math.sin(e.t * 1.6) * 26, v); if (dist(f, e) < e.w * .34 + 8) { f.held = 1; e.held = [f.id]; ev('trap', f); } return;
     }
-    if (e.k === 'oil') { const f = near(live.filter(q => q.dirty <= 0)) ?? near(); if (f) { go(f.x, f.y, v); for (const q of live) if (q.dirty <= 0 && dist(q, e) < e.w * .42 + 14) { q.dirty = 16; startle(g, q, 26); ev('dirty', q); } else if (dist(q, e) < e.w * .42) startle(g, q, 9 * dt); } else go(W / 2, top + 200, v * .5); }
+    if (e.k === 'oil') { const f = near(live.filter(q => q.dirty <= 0)) ?? near(); if (f) { go(f.x, f.y, v); for (const q of live) if (q.dirty <= 0 && dist(q, e) < e.w * .42 + 14) { q.dirty = 16; startle(g, q, 26); ev('dirty', q); } else if (dist(q, e) < e.w * .42) startle(g, q, 16 * dt); } else go(W / 2, top + 200, v * .5); }
   }
 
   function helpers(g, dt) {

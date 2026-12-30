@@ -6,6 +6,7 @@
   window.LANG = [hash, read('reef-lang'), nav, 'th'].find(ok);
   const TR = window.REEF_TR = {
     // หน้าและปุ่ม
+    'Play the reef keeper game': ['เล่นเกมผู้พิทักษ์แนวขนฟู', 'リーフの番人ゲームで遊ぶ'],
     'Fluffy Aquarium': ['อควาเรียมขนฟู', 'ふわふわ水族館'], 'Soft toys, warm water': ['ลูบปลา เลี้ยงปลา รู้จักปลา', 'なでて、育てて、魚を知ろう'],
     'Waking the reef up…': ['กำลังปลุกปลา…', '魚たちを起こしています…'], 'Play': ['เล่น', 'あそぶ'], 'Language': ['ภาษา', '言語'],
     'The reef could not load. Please check your internet connection and refresh.': ['โหลดไม่สำเร็จ ลองเช็กอินเทอร์เน็ตแล้วรีเฟรชหน้านี้', '読み込めませんでした。通信環境を確認して、ページを再読み込みしてください。'],

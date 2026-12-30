@@ -31,6 +31,7 @@
     for (const w of waiting.splice(0)) send(...w);
   };
   const result = (...w) => on ? send(...w) : waiting.push(w);
+  const GAME = location.pathname.includes('/keeper/'); window.keeperStat = send;   // เกมใน keeper/ ส่งเหตุการณ์ผ่านช่องนี้
 
   /* แถบขอความยินยอม */
   const css = document.createElement('style');
@@ -53,9 +54,9 @@
   words(); addEventListener('reeflang', words);
 
   /* ปุ่มในหน้า */
-  const BUTTONS = { feed: 'reef_feed', spa: 'reef_spa', tidy: 'reef_tidy', next: 'reef_look', whole: 'reef_look', above: 'reef_look', slow: 'reef_look', play: 'reef_panel', home: 'reef_back_home', book: 'reef_book', book2: 'reef_book', cMore: 'reef_book', vote: 'reef_vote_open' };
+  const BUTTONS = { feed: 'reef_feed', spa: 'reef_spa', tidy: 'reef_tidy', next: 'reef_look', whole: 'reef_look', above: 'reef_look', slow: 'reef_look', play: 'reef_panel', keeper: 'reef_open_keeper', home: 'reef_back_home', book: 'reef_book', book2: 'reef_book', cMore: 'reef_book', vote: 'reef_vote_open' };
   document.addEventListener('click', e => {
-    const b = e.target.closest('button,a'); if (!b || b.closest('#ck')) return; const d = b.dataset;
+    const b = e.target.closest('button,a'); if (!b || GAME || b.closest('#ck')) return; const d = b.dataset;
     if (d.clip) send('reef_clip', { fish: d.fish, button: d.clip }); else if (d.lang) send('reef_language', { button: d.lang });
     else if (BUTTONS[b.id]) send(BUTTONS[b.id], { button: b.id });
     else if (d.time) send('reef_time', { button: d.time }); else if (d.water) send('reef_water', { button: d.water }); else if (d.mode) send('reef_hand', { button: d.mode }); else if (d.sound !== undefined) send('reef_sound', { button: b.getAttribute('aria-pressed') === 'true' ? 'on' : 'off' });
@@ -68,7 +69,7 @@
     if (now - (last[k] ?? -1e9) < 15000) return; last[k] = now; send(PLAY[what], { fish });
   };
   /* โหลดได้หรือไม่ และเครื่องไหวไหม */
-  const t0 = performance.now(), wait = setInterval(() => {
+  const t0 = performance.now(), wait = GAME ? 0 : setInterval(() => {
     if (window.reef) { clearInterval(wait); result('reef_start', { seconds: Math.round((performance.now() - t0) / 100) / 10 }); setTimeout(() => { if (window.reef.level() >= 3) send('reef_slow_device'); }, 40000); }
     else if (document.getElementById('loadX')) { clearInterval(wait); result('reef_failed', { button: 'no_webgl' }); }
     else if (document.getElementById('load')?.dataset.fail) { clearInterval(wait); result('reef_failed', { button: 'load_error' }); }

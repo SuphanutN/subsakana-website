@@ -10,6 +10,11 @@
 - `reef/fish.webp` รูปย่อในสมุดปลา เรียงตามลำดับใน `fish.js`
 - `reef/lang.js` ข้อความไทย อังกฤษ ญี่ปุ่นของหน้าเล่น
 - `reef/vote.json` ตัวเลือกโหวตปลาตอนต่อไป ปุ่มโหวตขึ้นเมื่อช่อง `api` มีที่อยู่
+- `reef/keeper/` เกมผู้พิทักษ์แนวขนฟู เปิดที่ https://suphanutn.github.io/subsakana-website/reef/keeper/
+  - `data.js` ปลา ศัตรู ผู้ช่วย ด่าน และข้อความ 3 ภาษา ปรับความยากได้ที่นี่
+  - `sim.js` กติกา `main.js` ภาพ ปุ่ม และเซฟ `sound.js` เสียง `art/` ภาพที่ถ่ายจากตัวขนฟู 3 มิติ
+  - `cloud.js` ล็อกอินและเซฟบนคลาวด์ ใช้ Firebase (`firebase.js` คือ SDK ที่รวมไฟล์ไว้แล้ว) เปิดใช้โดยใส่ค่าใน `config.js`
+  - เปิดระบบล็อกอิน: สร้างโปรเจกต์ Firebase (แผน Spark ฟรี) > เพิ่มเว็บแอป > Authentication เปิด Email/Password และ Google > Authorized domains เพิ่ม `suphanutn.github.io` > สร้าง Firestore แล้ววางกฎจาก `firestore.rules` > ใส่ค่าใน `config.js`
 - `reef/stats.js` สถิติ Google Analytics ของหน้าเล่น โหลดเฉพาะคนที่กดยินยอม
 - `reef.js` การ์ดและเมนูบนหน้าแรกที่พาไป `reef/` เรียกจากต้นไฟล์ `data.js` ภาพของการ์ดคือ `img/reef.jpg`
 

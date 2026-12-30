@@ -27,6 +27,11 @@
     const link = Object.assign(document.createElement('a'), { href: '#reef' }); nav?.insertBefore(link, nav.children[1] ?? null);
     const say = () => { const t = T[document.documentElement.lang] ?? T.th; link.textContent = t.nav; box.querySelector('h3').textContent = t.h; box.querySelector('p').textContent = t.p; box.querySelector('.in').textContent = t.go; box.querySelector('small').textContent = t.s; };
     say(); new MutationObserver(say).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    /* สถิติ: ใช้ gtag ของโค้ดใน Netlify และส่งเฉพาะคนที่ยินยอมแล้ว คำตอบส่งต่อไปหน้าเล่น จะได้ไม่ถามซ้ำ */
+    const answer = () => { try { return localStorage.getItem('subsakana-cookie'); } catch { return null; } };
+    const send = (name, data) => { if (answer() === 'yes') window.gtag?.('event', name, data); };
+    box.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const ck = answer(); a.href = `${url}#lang=${document.documentElement.lang}${ck ? '&ck=' + ck : ''}`; send('open_reef', { button: a.className === 'pic' ? 'cover' : 'link' }); });
+    if ('IntersectionObserver' in window) { let timer; const io = new IntersectionObserver(([x]) => { clearTimeout(timer); if (x.isIntersecting) timer = setTimeout(() => { if (answer() === 'yes') { io.disconnect(); send('view_reef_card', {}); } }, 1000); }, { threshold: .5 }); io.observe(box); }
     if (location.hash === '#reef') box.scrollIntoView();
   };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', start) : start();

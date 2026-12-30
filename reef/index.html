@@ -881,7 +881,7 @@ function feel(a, k) { if (!a || a.gone || a.emoT > 0) return; a.emoT = 1.1; cons
 function stepFeelings(dt) { for (let i = feelings.length - 1; i >= 0; i--) { const f = feelings[i]; f.t += dt; const u = f.t / 1.9; if (u >= 1) { scene.remove(f.s); f.s.material.dispose(); feelings.splice(i, 1); continue; } const top = f.a.kind === 'clam' ? .75 : f.a.kind === 'shrimp' ? .62 * f.a.scale : f.a.rad * .92; f.s.position.set(f.a.pos.x + f.dx + (f.k === 'z' ? u * .18 : Math.sin(f.t * 3) * .03), f.a.pos.y + top + .10 + u * .32, f.a.pos.z); const q = f.size * (u < .15 ? sstep(0, .15, u) * 1.12 : 1); f.s.scale.set(q, q, 1); f.s.material.opacity = 1 - sstep(.72, 1, u); } }
 
 // ───────────────────────── THE WORLD THE ANIMALS FEEL ─────────────────────────
-const LOG = []; const log = (e, who) => { LOG.push({ t: +simT.toFixed(1), e, who }); if (LOG.length > 4000) LOG.shift(); };
+const LOG = []; const log = (e, who) => { window.onReef?.(e, who); LOG.push({ t: +simT.toFixed(1), e, who }); if (LOG.length > 4000) LOG.shift(); };
 const sdGround = (x, y, z) => Math.min(sdReef(x, y, z), y - sandY(x, z));
 const clams = () => ANIMALS.filter(a => a.kind === 'clam'), shrimps = () => ANIMALS.filter(a => a.kind === 'shrimp');
 const BLOCK = [];                                     // round things to steer around: corals, stones, clam, shrimp
@@ -1312,7 +1312,7 @@ function stepPlay(dt) {
 resize(); cam.dist = cam.gDist; placeCamera(0);
 $('#load')?.remove();
 window.reef = { pickAt,  LOG, sdReef, sdGround, shoal, feed, call, setNight, homeAnem, run, spa, BLOCK, crumbs, press,  THREE, scene, camera, cam, renderer, step, draw, placeCamera, G, PROPS, V, makeAnimal, ANIMALS, KINDS };
-Object.assign(window.reef, { hand, mood, follow, VIEWS, petIt, tidy, centre, shift, applyShift, setTime });
+Object.assign(window.reef, { level: () => level, hand, mood, follow, VIEWS, petIt, tidy, centre, shift, applyShift, setTime });
 // keep it smooth: if frames get slow, trim fur layers first, then resolution, then the shadow map
 let slowT = 0, okT = 0, level = 0;
 function tune(ms, dt) {
@@ -1321,4 +1321,6 @@ function tune(ms, dt) {
 }
 if (!TEST) { let last = performance.now(), avg = 16; renderer.setAnimationLoop(t => { const raw = t - last, dt = clamp(raw / 1000, 0, .05); last = t; if (raw > 0 && raw < 200) { avg += (raw - avg) * .08; tune(avg, dt); } step(dt); placeCamera(dt); draw(); }); }
 
-</script></body></html>
+</script>
+<script src="stats.js"></script>
+</body></html>

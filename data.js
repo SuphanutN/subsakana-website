@@ -18,6 +18,9 @@
 
 const BASE = 'https://suphanutn.github.io/subsakana-website/';
 
+/* การ์ดและเมนูพาไปหน้าโลกปะการัง (reef/) อยู่ใน reef.js ลบบรรทัดล่างนี้ถ้าไม่ต้องการให้ขึ้นหน้าแรก */
+document.head.append(Object.assign(document.createElement('script'), { src: BASE + 'reef.js' }));
+
 const EPISODES = [
   {
     no: 17,

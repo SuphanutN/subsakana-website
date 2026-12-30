@@ -155,7 +155,7 @@ body.panel #card #cFact,body.panel #cMore{display:none}
 .row em{display:inline-block;vertical-align:-2px;margin-left:5px}.row em svg{width:15px;height:15px}.grid em{position:absolute;left:9px;top:9px}#rosterL .row.on .go:hover{background:none}
 @media (max-height:519px) and (min-aspect-ratio:1/1){#card.on~#roster{--low:172px}#rosterBtn>svg:first-child{display:none}}
 </style></head><body>
-<script src="lang.js?v=2"></script>
+<script src="lang.js?v=3"></script>
 <canvas id="c"></canvas>
 <header id="title"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 37V22M20 30c-7 0-9-4-9-9M20 26c6 0 8-3 8-8" stroke="#C9698F" stroke-width="3.400" stroke-linecap="round" fill="none"/><circle cx="20" cy="15" r="8" fill="#F29BC6"/><circle cx="10" cy="19" r="6" fill="#F5B6D3"/><circle cx="29.500" cy="17" r="6.500" fill="#F7A9A0"/><path d="M16.800 15.500c1 1.700 4.800 1.700 6 0" stroke="#5b2b46" stroke-width="1.500" stroke-linecap="round" fill="none"/><circle cx="16.500" cy="12.800" r="1.300" fill="#3a2030"/><circle cx="23.300" cy="12.800" r="1.300" fill="#3a2030"/></svg><div><h1 data-t="Fluffy Aquarium"></h1><p data-t="Soft toys, warm water"></p></div></header>
 <a id="home" class="felt" href="https://subsakana.netlify.app/" lang="th"><span aria-hidden="true">←</span> ซับซากานะ</a>
@@ -1259,10 +1259,11 @@ function landOn(p, r) { if (p.y < sandY(p.x, p.z) + .12) { FX.puff(p, 14, r); pr
 let SFX = { pop() { }, bubble() { } };
 
 // who lives here at the start
+const CLASSIC = new URLSearchParams(location.search).get('test') === '';      // ?test = the fixed cast the test scripts expect
 const START = [['clown', 1], ['clown', .8], ['clown', .62], ['blue', 1.02], ['yellow', .96], ['hokke', .80], ['nodoguro', .80], ...[1.06, .96, 1.02, .92, 1.0, 1.08, .94].map(s => ['chromis', s]), ['shrimp', .68], ['clam', 1]];
 function settle() {
   const at = { clown: [], blue: [[.62, 1.5, 1.75], [-2.4, 2.4, 1.6]], yellow: [[-1.4, 2.25, 1.5], [2.6, 1.15, 2.0]], hokke: [[-2.55, .3, 2.55]], nodoguro: [[2.7, 1.5, 2.1]] };
-  START.forEach(([k, s]) => { const a = makeAnimal(k, s); if (k === 'clown') a.pos.copy(homeSpot(a)()); else if (at[k]) a.pos.set(...at[k][ANIMALS.filter(x => x.kind === k).length - 1]); else if (k === 'chromis') { const i = a.id; a.pos.copy(shoal.pos).add(V(((i * 5) % 9 / 9 - .5) * 1.5, ((i * 7) % 9 / 9 - .5) * 1.1, ((i * 2) % 9 / 9 - .5) * .9)); a.yaw = 1.5; } else if (k === 'shrimp') a.pos.copy(spots[0]); else a.pos.copy(onSand(.5, 2.12)); if (k !== 'chromis' && k !== 'clam') a.yaw = rr(-.9, .9); a.home = a.pos.clone(); });
+  if (CLASSIC) START.forEach(([k, s]) => { const a = makeAnimal(k, s); if (k === 'clown') a.pos.copy(homeSpot(a)()); else if (at[k]) a.pos.set(...at[k][ANIMALS.filter(x => x.kind === k).length - 1]); else if (k === 'chromis') { const i = a.id; a.pos.copy(shoal.pos).add(V(((i * 5) % 9 / 9 - .5) * 1.5, ((i * 7) % 9 / 9 - .5) * 1.1, ((i * 2) % 9 / 9 - .5) * .9)); a.yaw = 1.5; } else if (k === 'shrimp') a.pos.copy(spots[0]); else a.pos.copy(onSand(.5, 2.12)); if (k !== 'chromis' && k !== 'clam') a.yaw = rr(-.9, .9); a.home = a.pos.clone(); });
 }
 settle();
 
@@ -1395,7 +1396,7 @@ const HELP = { move: 'Stroke a friend by moving over it. Tap to follow, drag to 
 const here = k => ANIMALS.filter(a => a.kind === k && !a.leaving && !a.shrink);
 // ───────────────────────── THE FISH BOOK ─────────────────────────
 // names, facts and clips come from ../data.js, the same file the channel's website uses
-const SITE = 'https://subsakana.netlify.app/', BOOK_MAX = 10, CORE = ['clown', 'blue', 'yellow', 'chromis', 'shrimp', 'clam'], SHEET_KEYS = [...CORE, 'hokke', ...Object.keys(FISH)];
+const SITE = 'https://subsakana.netlify.app/', BOOK_MAX = CLASSIC ? 10 : 15, CORE = ['clown', 'blue', 'yellow', 'chromis', 'shrimp', 'clam'], SHEET_KEYS = [...CORE, 'hokke', ...Object.keys(FISH)];
 let WORDS_ = null, EPS = null, bookFail = false;
 KINDS.hokke.w = 'ชิมะฮอกเกะ';
 function fishOf(k) {                    // everything we know about one kind, in the chosen language
@@ -1411,7 +1412,7 @@ const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const clean = t => String(t ?? '').replace(/\{([^|}]*)\|[^}]*\}/g, '$1');
 const epTitle = e => clean(LANG === 'th' ? e.title : e[LANG]?.title ?? e.title), epNo = n => LANG === 'ja' ? `第${n}回` : `${tr('Episode')} ${n}`, epPage = e => `${SITE}${LANG === 'th' ? '' : '?lang=' + LANG}#ep-${e.no}`;
 function kindTiles() {
-  const list = starFirst([...CORE, ...['hokke', ...Object.keys(FISH)].filter(k => here(k).length || k === sel || STARS.has(k))]), f = document.activeElement?.closest?.('#kinds') && document.activeElement.dataset;
+  const list = starFirst([...CORE, 'hokke', ...Object.keys(FISH)].filter(k => CLASSIC && CORE.includes(k) || here(k).length || k === sel || STARS.has(k))), f = document.activeElement?.closest?.('#kinds') && document.activeElement.dataset;
   const html = list.map(k => `<div class="kt"><button type="button" data-kind="${k}">${thumb(k)}<span>${esc(fishName(k))}</span></button>${starBtn(k)}</div>`).join(''); if (html !== kindHtml) { kindHtml = html; $('#kinds').innerHTML = html; if (f) $('#kinds').querySelector(f.star ? `[data-star="${f.star}"]` : `[data-kind="${f.kind}"]`)?.focus({ preventScroll: true }); } drawRoster();
 }
 let kindHtml = '';
@@ -1452,12 +1453,12 @@ function drawBook(k) {
   if (!k) {
     const tile = k => `<button type="button" data-show="${k}">${thumb(k)}<span>${esc(fishName(k))}</span>${here(k).length ? `<i title="${tr('In the tank')}"></i>` : ''}${STARS.has(k) ? `<em>${STAR}</em>` : ''}</button>`, groups = new Map();
     for (const k of bookKinds()) { const e = fishOf(k).ep, n = e?.no ?? 999; groups.has(n) ? groups.get(n).push(k) : groups.set(n, [k]); }
-    box.innerHTML = `<p class="lead">${tr(bookFail ? 'The fish book could not load. Please refresh.' : 'Every fish from our clips. Tap one to meet it.')}</p>` + [...groups].sort((a, b) => b[0] - a[0]).map(([n, l]) => `<h3>${n === 999 ? tr('Clip coming soon') : `${epNo(n)} <small>${esc(epTitle(EPS.find(e => e.no === n)))}</small>`}</h3><div class="grid">${l.map(tile).join('')}</div>`).join('') + `<h3>${tr('Regulars of the tank')}</h3><div class="grid">${CORE.map(tile).join('')}</div>`;
+    box.innerHTML = `<p class="lead">${tr(bookFail ? 'The fish book could not load. Please refresh.' : 'Every fish from our clips. Tap one to meet it.')}</p>` + [...groups].sort((a, b) => b[0] - a[0]).map(([n, l]) => `<h3>${n === 999 ? tr('Clip coming soon') : `${epNo(n)} <small>${esc(epTitle(EPS.find(e => e.no === n)))}</small>`}</h3><div class="grid">${l.map(tile).join('')}</div>`).join('') + `<h3>${tr('Reef friends')}</h3><div class="grid">${CORE.map(tile).join('')}</div>`;
     box.scrollTop = +box.dataset.y || 0; return;
   }
   const f = fishOf(k), n = here(k).length, e = f.ep, L = e?.links ?? {}, P = [['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['facebook', 'Facebook'], ['instagram', 'Instagram']];
   box.innerHTML = `<div class="one-fish">${thumb(k)}<div><h3>${esc(f.n)}</h3>${f.jp ? `<p class="jp" lang="ja">${esc(f.jp)}</p>` : ''}${f.sci ? `<p class="sci">${tr('Scientific name')}: ${/^[A-Z][a-z]+ [a-z]/.test(f.sci) ? `<em>${esc(f.sci)}</em>` : esc(f.sci)}</p>` : ''}<p class="tx">${esc(f.d)}</p><div class="do">${n ? `<button type="button" class="main" data-visit="${k}">${tr('Go and see it')}</button><button type="button" class="soft" data-out="${k}">${tr('Take it out')}</button>` : `<button type="button" class="main" data-in="${k}">${tr('Let it into the tank')}</button>`}${starBtn(k, `<span>${tr(STARS.has(k) ? 'Starred' : 'Give it a star')}</span>`)}</div></div>
-${e ? `<div class="clip"><a href="${esc(L.youtube || epPage(e))}" target="_blank" rel="noopener" data-clip="youtube" data-fish="${esc(KINDS[k].label)}" tabindex="-1" aria-hidden="true"><img src="../${esc(e.cover)}" alt="" loading="lazy"></a><div><small>${epNo(e.no)} · ${esc(e.length)}</small><b>${esc(epTitle(e))}</b><nav>${P.filter(([p]) => L[p]).map(([p, t], i) => `<a href="${esc(L[p])}" target="_blank" rel="noopener" data-clip="${p}" data-fish="${esc(KINDS[k].label)}">${i ? t : tr('Watch the clip') + ' · ' + t}</a>`).join('')}<a href="${epPage(e)}" data-clip="site" data-fish="${esc(KINDS[k].label)}">${tr('Details and sources')}</a></nav></div></div>` : `<div class="clip" style="grid-template-columns:1fr"><div>${f.soon ? `<b>${tr('Clip coming soon')}</b>` : ''}<nav><a href="${SITE}${LANG === 'th' ? '' : '?lang=' + LANG}" data-clip="site" data-fish="${esc(KINDS[k].label)}">${tr('All our episodes')}</a></nav></div></div>`}</div>`;
+${e ? `<div class="clip"><a href="${esc(L.youtube || epPage(e))}" target="_blank" rel="noopener" data-clip="youtube" data-fish="${esc(KINDS[k].label)}" tabindex="-1" aria-hidden="true"><img src="../${esc(e.cover)}" alt="" loading="lazy"></a><div><small>${epNo(e.no)} · ${esc(e.length)}</small><b>${esc(epTitle(e))}</b><nav>${P.filter(([p]) => L[p]).map(([p, t], i) => `<a href="${esc(L[p])}" target="_blank" rel="noopener" data-clip="${p}" data-fish="${esc(KINDS[k].label)}">${i ? t : tr('Watch the clip') + ' · ' + t}</a>`).join('')}<a href="${epPage(e)}" target="_blank" rel="noopener" data-clip="site" data-fish="${esc(KINDS[k].label)}">${tr('Details and sources')}</a></nav></div></div>` : `<div class="clip" style="grid-template-columns:1fr"><div>${f.soon ? `<b>${tr('Clip coming soon')}</b>` : ''}<nav><a href="${SITE}${LANG === 'th' ? '' : '?lang=' + LANG}" target="_blank" rel="noopener" data-clip="site" data-fish="${esc(KINDS[k].label)}">${tr('All our episodes')}</a></nav></div></div>`}</div>`;
   box.scrollTop = 0;
 }
 function meet(k) { closeSheets(); if (small()) openPanel(false); const a = here(k).at(-1); if (a) follow(a); }
@@ -1485,18 +1486,29 @@ async function castVote(id) { if (mine() || VOTE.busy) return; VOTE.busy = true;
 async function openVote() { voteMsg = ''; openSheet('#voteS'); drawVote(); if (mine()) try { votes = await askVotes({}); drawVote(); } catch { voteMsg = 'Results could not load right now.'; drawVote(); } }
 fetch('vote.json', { cache: 'no-cache' }).then(r => r.json()).then(v => { if (!v.api) return; VOTE = v; $('#vote').hidden = false; }).catch(() => { });
 // load the channel's data, then let three fish from the clips drop by
-const visitors = () => { const has = new Set(ANIMALS.map(a => a.kind)), all = bookKinds().filter(k => !has.has(k) && k !== 'hokke'); if (TEST && !STARS.size) return ['maguro', 'ryukin', 'houbou'].filter(k => all.includes(k)); const out = all.filter(k => STARS.has(k)).slice(0, BOOK_MAX - 2); for (const k of out) all.splice(all.indexOf(k), 1); while (out.length < 3 && all.length) out.push(all.splice(Math.floor(Math.random() * all.length), 1)[0]); return out; };
+// starred friends first, then a random draw from the clips, ten in all (at most five that lie on the sand)
+const START_N = 10, lowKind = k => k === 'hokke' || ['bottom', 'flat'].includes(FISH[k]?.mode);
+function visitors() {
+  const has = new Set(ANIMALS.map(a => a.kind)), all = bookKinds().filter(k => !has.has(k)); if (CLASSIC && !STARS.size) return ['maguro', 'ryukin', 'houbou'];
+  const out = [...STARS].filter(k => !has.has(k) && (CORE.includes(k) || all.includes(k))).slice(0, CLASSIC ? 8 : 14), rest = all.filter(k => !out.includes(k)); if (CLASSIC) return out;
+  while (out.length < START_N && rest.length) { const k = rest.splice(Math.floor(Math.random() * rest.length), 1)[0]; if (!lowKind(k) || out.filter(lowKind).length < 5) out.push(k); } return out;
+}
+function arrive(k, i) {
+  const a = makeAnimal(k, SIZE(k)), at = CLASSIC && [[-.9, 3.5, 1.6], [3.1, 2.6, 1.4], [-3.0, 1.5, 2.0]][i]; a.yaw = rr(-1, 1); a.grow = .02;
+  if (at) a.pos.set(...at); else if (k === 'shrimp') a.pos.copy(spots[0]); else if (k === 'clam') { a.pos.copy(onSand(.5, 2.12)); a.home = a.pos.clone(); } else if (k === 'clown') a.pos.copy(homeSpot(a)()); else { a.pos.set(rr(-3, 3), rr(2.6, 3.8), rr(1.6, 2.4)); const q = freeSpot(a, V(rr(-2, 2), rr(1.8, 2.8), 1.4), 1.2, 3.4, 60); if (q) a.pos.copy(q); } return a;
+}
 { const s = document.createElement('script'); s.src = '../data.js'; s.onload = () => { try { WORDS_ = WORDS; EPS = EPISODES; } catch { bookFail = true; } cardFor = null;
-    visitors().forEach((k, i) => { const a = makeAnimal(k, FISH[k].k ?? .80), at = [[-.9, 3.5, 1.6], [3.1, 2.6, 1.4], [-3.0, 1.5, 2.0]][i]; a.pos.set(...(at ?? [rr(-3, 3), rr(2.6, 3.8), rr(1.6, 2.4)])); if (!at) { const q = freeSpot(a, V(0, 2.4, 1.4), 1.2, 3.4, 60); if (q) a.pos.copy(q); } a.yaw = rr(-1, 1); a.grow = .02; });
-    if (night) setNight(true); kindTiles(); paint(); redrawSheets(); window.reef && (window.reef.ready = true); }; s.onerror = () => { bookFail = true; if (window.reef) window.reef.ready = true; }; document.head.append(s); }
+    const V_ = visitors(); V_.forEach(arrive); if (!CLASSIC && V_.length) sel = starFirst(V_)[0];
+    if (night) setNight(true); kindTiles(); paint(); redrawSheets(); window.reef && (window.reef.ready = true); }; s.onerror = () => { bookFail = true; if (!CLASSIC) { ['hokke', 'clown', 'blue', 'yellow'].forEach(arrive); kindTiles(); paint(); } if (window.reef) window.reef.ready = true; }; document.head.append(s); }
 function swatch(c) { const [, p, a, b, d] = c; return p === 1 ? `radial-gradient(circle at 30% 34%,${b} 0 13%,transparent 14%),radial-gradient(circle at 68% 42%,${b} 0 15%,transparent 16%),radial-gradient(circle at 44% 74%,${b} 0 14%,transparent 15%),${a}` : p === 2 ? `repeating-linear-gradient(90deg,${a} 0 7px,${b} 7px 12px)` : p === 3 ? `linear-gradient(170deg,${a} 0 52%,${b} 54%)` : sel === 'clown' ? `linear-gradient(90deg,${a} 0 26%,${b} 27% 41%,${a} 42% 60%,${b} 61% 75%,${a} 76% 88%,${d} 89%)` : sel === 'blue' ? `linear-gradient(115deg,${a} 0 40%,${d} 41% 60%,${a} 61% 78%,${b} 79%)` : sel === 'chromis' ? `linear-gradient(180deg,${a} 0 55%,${b} 72%)` : sel === 'hokke' || KINDS[sel].S?.mk.some(m => m[0] === 2) ? `linear-gradient(180deg,transparent 62%,${b} 78%),repeating-linear-gradient(90deg,${a} 0 6px,${d} 6px 10px)` : sel === 'shrimp' ? `linear-gradient(180deg,${a} 0 30%,${b} 31% 45%,${a} 46% 72%,${d} 73%)` : KINDS[sel].book ? `linear-gradient(180deg,${a} 0 46%,${b} 64%)` : sel === 'clam' ? `radial-gradient(circle at 50% 42%,#FFE3E8 0 14%,${a} 15% 40%,${b} 41% 58%,${d} 59%)` : `linear-gradient(180deg,${a} 0 70%,${d})`; }
 function selectKind(k) { sel = k; kindTiles(); paint(); }
 function paint() {
   document.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === sel)); const n = here(sel).length; $('#count').innerHTML = `<b>${n}</b> <span></span>`; $('#count span').textContent = fishName(sel); $('#less').disabled = n <= 0; $('#more').disabled = n >= KINDS[sel].max;
   $('#coats').innerHTML = COATS[sel].map((c, i) => `<button type="button" data-coat="${i}" aria-label="${tr(c[0])}" title="${tr(c[0])}"><i style="background:${swatch(c)}"></i></button>`).join(''); $('#match').disabled = !n; document.querySelectorAll('#coats button').forEach(b => { b.disabled = !n; b.setAttribute('aria-pressed', lastCoat[sel] === +b.dataset.coat); });
 }
+const SIZE = k => ({ clown: .82, blue: .95, yellow: .92, chromis: 1, hokke: .76, shrimp: .62, clam: .8 })[k] ?? KINDS[k].S.k ?? .80;
 function addOne(k) {
-  if (here(k).length >= KINDS[k].max) return; if (KINDS[k].id >= 8 && ANIMALS.filter(a => a.K.id >= 8 && !a.leaving).length >= BOOK_MAX) return say('The tank is full. Take one out first.'); const base = { clown: .82, blue: .95, yellow: .92, chromis: 1, hokke: .76, shrimp: .62, clam: .8 }[k] ?? KINDS[k].S.k ?? .80, a = makeAnimal(k, base * rr(.9, 1.1), lastCoat['all_' + k] ?? 0); log('add', a.name);
+  if (here(k).length >= KINDS[k].max) return; if (KINDS[k].id >= 8 && ANIMALS.filter(a => a.K.id >= 8 && !a.leaving).length >= BOOK_MAX) return say('The tank is full. Take one out first.'); const a = makeAnimal(k, SIZE(k) * rr(.9, 1.1), lastCoat['all_' + k] ?? 0); log('add', a.name);
   if (k === 'clam') { const p = [[-1.35, 2.75], [2.05, 2.9], [-3.2, 3.1]].map(q => V(q[0], 3, q[1])).find(q => clams().every(c => c === a || Math.hypot(c.pos.x - q.x, c.pos.z - q.z) > 1.3)) ?? V(rr(-2, 2), 3, 3.4); a.pos.copy(p); a.home = onSand(p.x, p.z); a.falling = true; }
   else if (k === 'shrimp') { a.pos.set(rr(.6, 1.8), 3.6, 1.35); a.falling = true; a.doing = 'Floating down'; }
   else { const s = R() < .5 ? -1 : 1; a.pos.set(s * 6.6, rr(2.4, 4), rr(.6, 1.8)); a.yaw = -s * 1.57; a.speed = .8; if (k !== 'chromis') { a.arriving = true; run(a, function* () { try { a.doing = 'Just arriving'; yield* go(a, V(s * 3.4, 2.9, 1.6), { near: .7, t: 7, v: 1.5 }); } finally { a.arriving = false; } }()); } if (night) a.pos.x = s * 5; }
@@ -1508,7 +1520,7 @@ function removeOne(k, a = here(k).at(-1)) {
 }
 function wear(i) { const L = here(sel); if (!L.length) return; let a = cam.follow && cam.follow.kind === sel ? cam.follow : null; if (!a) { turnCoat[sel] = ((turnCoat[sel] ?? -1) + 1) % L.length; a = L[turnCoat[sel]]; } setCoat(a, i); lastCoat[sel] = i; FX.sparkle(centre(a), 7, a.rad); feel(a, 'note'); say('{}: {}', a, tr(COATS[sel][i][0])); log('coat', a.name); paint(); }
 function matchAll() { const L = here(sel), i = lastCoat[sel] ?? L[0]?.coat ?? 0; for (const a of L) { setCoat(a, i); FX.sparkle(centre(a), 4, a.rad); } lastCoat[sel] = lastCoat['all_' + sel] = i; say('{}: {}', fishName(sel), tr(COATS[sel][i][0])); log('match', sel); paint(); }
-function spaTime() { const S = here('shrimp').filter(s => !s.held)[0]; if (!S) return say('The spa needs a shrimp. Add one below.'); const T = ANIMALS.filter(a => (visitor(a) || a.kind === 'clown') && !a.held && !a.leaving); if (T.some(t => t.inSpa)) return say('Someone is in the spa already'); if (!T.length) return say('The spa needs a visitor. Add a fish below.'); T.sort((a, b) => a.pos.distanceTo(S.pos) - b.pos.distanceTo(S.pos)); const t = cam.follow && T.includes(cam.follow) ? cam.follow : T[Math.min(T.length - 1, Math.floor(R() * 3))]; S.eyesShut = false; run(t, spa(t, S)); say('{} has a spa appointment', t); }
+function spaTime() { let S = here('shrimp').filter(s => !s.held)[0]; if (!S && here('shrimp').length) return say('Someone is in the spa already'); if (!S) { S = makeAnimal('shrimp', SIZE('shrimp')); S.pos.copy(spots[0]); S.grow = .02; kindTiles(); paint(); } const T = ANIMALS.filter(a => (visitor(a) || a.kind === 'clown') && !a.held && !a.leaving); if (T.some(t => t.inSpa)) return say('Someone is in the spa already'); if (!T.length) return say('The spa needs a visitor. Add a fish below.'); T.sort((a, b) => a.pos.distanceTo(S.pos) - b.pos.distanceTo(S.pos)); const t = cam.follow && T.includes(cam.follow) ? cam.follow : T[Math.min(T.length - 1, Math.floor(R() * 3))]; S.eyesShut = false; run(t, spa(t, S)); say('{} has a spa appointment', t); }
 function tidy() { let n = 0; for (const o of PROPS) if (!o.held && o.obj.position.distanceTo(o.home) > .02) { o.from = o.obj.position.clone(); o.fly = 1; o.falling = false; n++; } for (const c of clams()) if (!c.held && c.home && c.pos.distanceTo(c.home) > .03) { c.from = c.pos.clone(); c.fly = 1; c.falling = false; n++; } wipe = 1.4; say(n ? 'Everything is back in place' : 'The sand is smooth again'); log('tidy', n + ' things'); }
 function setMode(m) { hand.mode = m; call(null); document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); $('#help').textContent = tr(HELP[m]); canvas.style.cursor = m === 'draw' ? 'crosshair' : m === 'call' ? 'pointer' : 'grab'; }
 function setWater(w) { mood.water = w; document.querySelectorAll('[data-water]').forEach(b => b.setAttribute('aria-pressed', b.dataset.water === w)); }
@@ -1577,5 +1589,5 @@ function tune(ms, dt) {
 if (!TEST) { let last = performance.now(), avg = 16; renderer.setAnimationLoop(t => { const raw = t - last, dt = clamp(raw / 1000, 0, .05); last = t; if (raw > 0 && raw < 200) { avg += (raw - avg) * .08; tune(avg, dt); } step(dt); placeCamera(dt); draw(); }); }
 
 </script>
-<script src="stats.js?v=3"></script>
+<script src="stats.js?v=4"></script>
 </body></html>

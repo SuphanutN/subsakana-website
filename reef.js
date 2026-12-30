@@ -2,9 +2,9 @@
 (() => {
   const HOME = document.currentScript.src.replace(/reef\.js.*$/, '');   // โฟลเดอร์เดียวกับไฟล์นี้ ไม่พึ่ง BASE ใน data.js
   const T = {
-    th: { nav: 'เล่นกับปลา', h: 'อควาเรียมขนฟู', p: 'ลูบปลา ลากปะการัง ให้อาหาร แล้วรอดูตอนกลางคืนที่ทุกตัวหลับ มีชิมะฮอกเกะจากทะเลเหนือมาเยี่ยมด้วย', go: 'เข้าไปเล่น', s: 'หน้าเล่นเป็นภาษาอังกฤษ' },
-    en: { nav: 'Play', h: 'Fluffy Aquarium', p: 'Stroke the fish, move the corals, feed everyone, then stay for the night when they all fall asleep. A shima hokke is visiting from the cold north.', go: 'Play', s: '' },
-    ja: { nav: '遊ぶ', h: 'ふわふわ水族館', p: '魚をなでたり、サンゴを動かしたり、エサをあげたり。夜になるとみんな眠ります。北の海からしまほっけも遊びに来ています。', go: '遊んでみる', s: 'ゲーム画面は英語です' },
+    th: { nav: 'เล่นกับปลา', h: 'อควาเรียมขนฟู', p: 'ปลาทุกตัวที่เคยเล่าในคลิปอยู่ในสมุดปลา เลือกปล่อยลงตู้ ลูบเล่น ให้อาหาร แตะดูว่าตัวไหนมาจากตอนไหน แล้วถ่ายรูปเก็บไว้ได้เลย', go: 'เข้าไปเล่น', s: '' },
+    en: { nav: 'Play', h: 'Fluffy Aquarium', p: 'Every fish from our clips lives in the fish book. Let them into the tank, stroke them, feed them, tap one to find its episode, and take a photo to keep.', go: 'Play', s: '' },
+    ja: { nav: '遊ぶ', h: 'ふわふわ水族館', p: '動画に出た魚はみんな「おさかな図鑑」に。水槽に入れて、なでて、エサをあげて、タップすればどの回の魚かわかります。写真も撮れます。', go: '遊んでみる', s: '' },
   };
   const url = HOME + 'reef/', css = `
 .reef{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) 1fr;align-items:center;background:var(--sea);border-radius:20px;overflow:hidden;scroll-margin-top:24px}

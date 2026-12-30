@@ -15,7 +15,7 @@
     en: ['May we collect usage statistics with Google Analytics cookies, such as which buttons you press and which fish you play with? This helps us decide what to improve.', 'Decline', 'Accept', 'Cookie settings'],
     ja: ['Google アナリティクスのCookieで、押したボタンや遊んだ魚などの利用状況を記録してもよいですか？改善の参考にします。', '同意しない', '同意する', 'Cookieの設定'],
   };
-  const lang = [from.get('lang'), navigator.language.slice(0, 2)].find(l => l in T) ?? 'en', [ask, no, yes, again] = T[lang];
+  
 
   let on = false; const count = {};
   window.dataLayer = window.dataLayer || [];
@@ -38,28 +38,32 @@
 #ck[hidden]{display:none}#ck p{margin:0 0 12px}#ck div{display:grid;grid-template-columns:1fr 1fr;gap:10px}#ck button{min-height:46px;border-radius:14px;background:#fff;border:2px solid var(--ink);font-weight:700;font-size:15px}#ck button:hover{background:var(--felt2)}
 #ckset{margin-top:10px}@media(max-width:759px){#ck{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px)}}`;
   document.head.append(css);
-  const bar = document.createElement('section'); bar.id = 'ck'; bar.hidden = true; bar.lang = lang; bar.setAttribute('aria-label', again);
+  const bar = document.createElement('section'); bar.id = 'ck'; bar.hidden = true;
   bar.innerHTML = '<p></p><div><button type="button"></button><button type="button"></button></div>';
-  const [bNo, bYes] = bar.querySelectorAll('button'); bar.querySelector('p').textContent = ask; bNo.textContent = no; bYes.textContent = yes; document.body.append(bar);
+  const [bNo, bYes] = bar.querySelectorAll('button'); document.body.append(bar);
   bYes.addEventListener('click', () => { put('yes'); bar.hidden = true; start(); });
   bNo.addEventListener('click', () => {
     put('no'); bar.hidden = true;
     for (const c of document.cookie.split(';')) { const n = c.split('=')[0].trim(); if (n.startsWith('_ga')) document.cookie = n + '=; Max-Age=0; path=/'; }
     if (on) location.reload();
   });
-  const set = Object.assign(document.createElement('button'), { type: 'button', id: 'ckset', className: 'soft wide', textContent: again }); set.lang = lang;
+  const set = Object.assign(document.createElement('button'), { type: 'button', id: 'ckset', className: 'soft wide' });
   set.addEventListener('click', () => { bar.hidden = false; bNo.focus(); }); document.querySelector('#panel .scroll')?.append(set);
+  const words = () => { const l = window.LANG in T ? window.LANG : 'en', [ask, no, yes, again] = T[l]; bar.lang = set.lang = l; bar.setAttribute('aria-label', again); bar.querySelector('p').textContent = ask; bNo.textContent = no; bYes.textContent = yes; set.textContent = again; };
+  words(); addEventListener('reeflang', words);
 
   /* ปุ่มในหน้า */
-  const BUTTONS = { feed: 'reef_feed', spa: 'reef_spa', tidy: 'reef_tidy', next: 'reef_look', whole: 'reef_look', above: 'reef_look', slow: 'reef_look', play: 'reef_panel', home: 'reef_back_home' };
+  const BUTTONS = { feed: 'reef_feed', spa: 'reef_spa', tidy: 'reef_tidy', next: 'reef_look', whole: 'reef_look', above: 'reef_look', slow: 'reef_look', play: 'reef_panel', home: 'reef_back_home', book: 'reef_book', book2: 'reef_book', cMore: 'reef_book', vote: 'reef_vote_open' };
   document.addEventListener('click', e => {
     const b = e.target.closest('button,a'); if (!b || b.closest('#ck')) return; const d = b.dataset;
-    if (BUTTONS[b.id]) send(BUTTONS[b.id], { button: b.id });
+    if (d.clip) send('reef_clip', { fish: d.fish, button: d.clip }); else if (d.lang) send('reef_language', { button: d.lang });
+    else if (BUTTONS[b.id]) send(BUTTONS[b.id], { button: b.id });
     else if (d.time) send('reef_time', { button: d.time }); else if (d.water) send('reef_water', { button: d.water }); else if (d.mode) send('reef_hand', { button: d.mode }); else if (d.sound !== undefined) send('reef_sound', { button: b.getAttribute('aria-pressed') === 'true' ? 'on' : 'off' });
   });
   /* การเล่นกับสัตว์ หน้าเล่นเรียก onReef ทุกครั้งที่มีเหตุการณ์ เลือกเก็บเฉพาะที่คนทำเอง */
   const PLAY = { pet: 'reef_pet', follow: 'reef_follow', grab: 'reef_drag', nibble: 'reef_call', coat: 'reef_coat', match: 'reef_coat', add: 'reef_add', remove: 'reef_remove' }, last = {};
   window.onReef = (what, who) => {
+    if (what === 'photo' || what === 'share') return send('reef_' + what, { button: who }); if (what === 'vote') return send('reef_vote', { fish: who });
     if (!PLAY[what]) return; const fish = window.reef?.ANIMALS.find(a => a.name === who)?.K.label ?? window.reef?.KINDS[who]?.label ?? who, k = what + fish, now = performance.now();
     if (now - (last[k] ?? -1e9) < 15000) return; last[k] = now; send(PLAY[what], { fish });
   };
@@ -67,7 +71,7 @@
   const t0 = performance.now(), wait = setInterval(() => {
     if (window.reef) { clearInterval(wait); result('reef_start', { seconds: Math.round((performance.now() - t0) / 100) / 10 }); setTimeout(() => { if (window.reef.level() >= 3) send('reef_slow_device'); }, 40000); }
     else if (document.getElementById('loadX')) { clearInterval(wait); result('reef_failed', { button: 'no_webgl' }); }
-    else if (/could not load/.test(document.getElementById('load')?.textContent)) { clearInterval(wait); result('reef_failed', { button: 'load_error' }); }
+    else if (document.getElementById('load')?.dataset.fail) { clearInterval(wait); result('reef_failed', { button: 'load_error' }); }
   }, 250);
 
   const saved = get(); if (saved === 'yes') start(); else if (saved !== 'no') bar.hidden = false;

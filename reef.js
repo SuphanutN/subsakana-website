@@ -1,11 +1,12 @@
 /* การ์ดและเมนูบนหน้าแรก พาไปหน้าโลกปะการังขนฟู (reef/) ถ้าไฟล์นี้พัง หน้าเว็บส่วนอื่นยังใช้ได้ตามปกติ */
 (() => {
+  const HOME = document.currentScript.src.replace(/reef\.js.*$/, '');   // โฟลเดอร์เดียวกับไฟล์นี้ ไม่พึ่ง BASE ใน data.js
   const T = {
     th: { nav: 'เล่นกับปลา', h: 'แนวปะการังขนฟู', p: 'ลูบปลา ลากปะการัง ให้อาหาร แล้วรอดูตอนกลางคืนที่ทุกตัวหลับ', go: 'เข้าไปเล่น', s: 'หน้าเล่นเป็นภาษาอังกฤษ' },
     en: { nav: 'Play', h: 'The plush reef', p: 'Stroke the fish, move the corals, feed everyone, then stay for the night when they all fall asleep.', go: 'Play with the reef', s: '' },
     ja: { nav: '遊ぶ', h: 'ふわふわのサンゴ礁', p: '魚をなでたり、サンゴを動かしたり、エサをあげたり。夜になるとみんな眠ります。', go: '遊んでみる', s: 'ゲーム画面は英語です' },
   };
-  const url = BASE + 'reef/', css = `
+  const url = HOME + 'reef/', css = `
 .reef{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) 1fr;align-items:center;background:var(--sea);border-radius:20px;overflow:hidden;scroll-margin-top:24px}
 .reef .pic{display:block;align-self:stretch}.reef img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
 .reef .tx{padding:26px 36px 28px}
@@ -21,7 +22,7 @@
     if (!first || document.getElementById('reef')) return;
     document.head.append(Object.assign(document.createElement('style'), { textContent: css }));
     const box = Object.assign(document.createElement('section'), { className: 'reef', id: 'reef' });
-    box.innerHTML = `<a class="pic" href="${url}" tabindex="-1" aria-hidden="true"><img src="${BASE}img/reef.jpg" alt="" width="1280" height="720" loading="lazy"></a><div class="tx"><h3 id="reef-h"></h3><p></p><a class="in" href="${url}"></a><small></small></div>`;
+    box.innerHTML = `<a class="pic" href="${url}" tabindex="-1" aria-hidden="true"><img src="${HOME}img/reef.jpg" alt="" width="1280" height="720" loading="lazy"></a><div class="tx"><h3 id="reef-h"></h3><p></p><a class="in" href="${url}"></a><small></small></div>`;
     box.setAttribute('aria-labelledby', 'reef-h'); first.after(box);
     const link = Object.assign(document.createElement('a'), { href: '#reef' }); nav?.insertBefore(link, nav.children[1] ?? null);
     const say = () => { const t = T[document.documentElement.lang] ?? T.th; link.textContent = t.nav; box.querySelector('h3').textContent = t.h; box.querySelector('p').textContent = t.p; box.querySelector('.in').textContent = t.go; box.querySelector('small').textContent = t.s; };

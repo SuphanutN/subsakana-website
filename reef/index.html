@@ -41,7 +41,7 @@ h2:first-child{margin-top:4px}
 .seg button[aria-pressed=true]{background:#fff;color:var(--pick);font-weight:700;box-shadow:0 2px 6px rgba(120,70,40,.18)}
 .seg svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .seg i{width:12px;height:12px;border-radius:50%}
-#kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 #kinds button{border-radius:14px;padding:7px 2px 6px;font-size:12.500px;font-weight:600;min-height:60px}
 #kinds svg{width:44px;height:30px;display:block;margin:0 auto 3px}
 #kinds small{display:block;font-size:12px;font-weight:500;color:var(--ink);opacity:.8}
@@ -77,15 +77,15 @@ h2:first-child{margin-top:4px}
 #title{padding:9px 18px 9px 13px;border-radius:20px;left:12px;top:max(12px,env(safe-area-inset-top))}#title::before{inset:4px;border-radius:16px}#title svg{width:30px;height:30px}h1{font-size:18px}#title p{font-size:12px}
 #dock{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
 #panel{left:12px;right:12px;width:auto;top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px);height:calc(50vh - 78px);height:calc(50dvh - 78px)}
-#kinds{grid-template-columns:repeat(6,1fr)}#kinds button{font-size:11px;padding:6px 0}#kinds svg{width:36px;height:25px}
+#kinds{grid-template-columns:repeat(6,minmax(0,1fr))}#kinds button{font-size:11px;padding:6px 0}#kinds svg{width:36px;height:25px}
 .four{grid-template-columns:repeat(4,1fr)}.four .soft{font-size:13px;padding:4px}
 #coats{justify-content:flex-start;gap:8px}
 #card{left:12px;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);max-width:none;padding:11px 14px 11px 20px}#card div{flex:1;min-width:0}
 body.panel #card{bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 62px)}
 #toast{top:calc(max(12px,env(safe-area-inset-top)) + 62px)}body.panel #card.on~#toast{top:calc(max(12px,env(safe-area-inset-top)) + 146px)}
 }
-@media (max-width:759px) and (max-width:400px){#kinds{grid-template-columns:repeat(3,1fr)}}
-@media (max-height:519px) and (min-aspect-ratio:1/1){#home{right:auto;left:12px;top:calc(max(12px,env(safe-area-inset-top)) + 64px);height:46px}#panel{left:auto;width:min(330px,46vw);top:12px;height:auto;bottom:74px}#kinds{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:1fr 1fr}#card{right:auto;max-width:44vw;bottom:12px}body.panel #card{top:auto;bottom:12px}}
+@media (max-width:759px) and (max-width:400px){#kinds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-height:519px) and (min-aspect-ratio:1/1){#home{right:auto;left:12px;top:calc(max(12px,env(safe-area-inset-top)) + 64px);height:46px}#panel{left:auto;width:min(330px,46vw);top:12px;height:auto;bottom:74px}#kinds{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:1fr 1fr}#card{right:auto;max-width:44vw;bottom:12px}body.panel #card{top:auto;bottom:12px}}
 @media (prefers-reduced-motion:reduce){#panel,#card,#toast{transition:none}}
 
 @media (max-width:385px){#title svg{display:none}#title{padding:10px 15px}#title h1{font-size:16px}}
@@ -135,12 +135,32 @@ body.panel #card #cFact,body.panel #cMore{display:none}
 @media (max-width:759px){#photoS .body{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:12px}.ctl .seg{flex-direction:row}.ctl .seg button{flex:1;font-size:13px}.ctl .note{display:none}#shotAgain{display:none}#dock{gap:8px}}
 @media (max-height:519px) and (min-aspect-ratio:1/1){#card{max-width:46vw}#card #cFact{display:none}}
 @media (prefers-reduced-motion:reduce){.sheet,#scrim{transition:none}}
+#roster{--top:calc(max(20px,env(safe-area-inset-top)) + 140px);--low:20px;left:max(20px,env(safe-area-inset-left));top:var(--top);display:flex;flex-direction:column;max-height:calc(100dvh - var(--top) - var(--low));max-width:calc(100vw - 24px);box-sizing:border-box;padding:4px}
+#roster.open{width:268px}#roster::before{inset:4px;border-radius:20px}#card.on~#roster{--low:248px}
+#roster button{position:relative;z-index:3}#rosterBtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 16px;border-radius:20px;font-size:15px;color:#4B2A44;flex:none}
+#rosterBtn b{font-weight:700}#rosterBtn svg{width:22px;height:22px;fill:none;stroke:var(--pick);stroke-width:1.900;stroke-linejoin:round;stroke-linecap:round;flex:none}#rosterBtn .chev{width:18px;height:18px;margin-left:auto;transition:transform .25s}#rosterBtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+#rosterN{min-width:20px;padding:2px 7px;border-radius:12px;background:var(--red);color:#fff;font-size:13px;font-weight:700;text-align:center}
+#rosterL{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 8px 8px;margin:0 2px 4px}
+#rosterL .row{display:flex;align-items:center;gap:4px;border-radius:14px}#rosterL .row.on{background:#FCDDCB}
+#rosterL .go{flex:1;min-width:0;display:flex;align-items:center;gap:9px;min-height:46px;padding:3px 4px;border-radius:14px;text-align:left;font-size:14px;font-weight:600;line-height:1.25}#rosterL .go>span:last-child{min-width:0;overflow-wrap:anywhere}#rosterL .go small{display:block;font-size:12.500px;font-weight:500;color:var(--soft)}#rosterL .th{width:51px;flex:none;border-radius:9px}
+#rosterL .bye,#rosterL .more{width:44px;min-height:44px;flex:none;border-radius:14px;color:var(--pick);font-weight:700;font-size:15px;display:grid;place-items:center}#rosterL .more svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#rosterL .more[aria-expanded=true] svg{transform:rotate(180deg)}
+#rosterL .sub{margin:0 0 4px 25px;padding-left:8px;border-left:2px dashed var(--stitch)}#rosterL .sub .go{min-height:44px;padding-left:6px}#rosterL .all{width:100%;min-height:44px;font-size:13.500px;font-weight:700;color:var(--pick);text-align:left;padding:0 6px;border-radius:14px}
+#rosterL .go:hover,#rosterL .bye:hover,#rosterL .more:hover,#rosterL .all:hover{background:#F9EBD9}#rosterL .add{width:100%;min-height:46px;margin-top:6px;border-radius:15px;background:var(--felt2);font-size:14px;font-weight:700}
+@media (max-width:759px),(max-height:519px){#roster{--top:calc(max(12px,env(safe-area-inset-top)) + 64px);--low:calc(max(12px,env(safe-area-inset-bottom)) + 64px);left:12px}#card.on~#roster{--low:calc(max(12px,env(safe-area-inset-bottom)) + 262px)}#roster.open{width:min(268px,calc(100vw - 24px))}}
+@media (max-width:759px) and (max-aspect-ratio:1/1){body.panel #roster{display:none}}
+@media (max-height:519px) and (min-aspect-ratio:1/1){#roster{left:156px;--low:12px}#roster.open{width:min(268px,calc(54vw - 180px))}#card.on~#roster{--low:150px}#rosterL .th{display:none}}
+.scroll{overflow-x:hidden}.kt{position:relative;display:grid}#kinds .star{position:absolute;right:0;top:0;width:34px;min-height:34px;height:34px;padding:0;border-radius:12px;display:grid;place-items:center;background:none}
+.star svg,.row em svg,.grid em svg{width:19px;height:19px;fill:#fff;stroke:#8A6655;stroke-width:1.800;stroke-linejoin:round;display:block;margin:0}.star[aria-pressed=true] svg,.row em svg,.grid em svg{fill:#FFC53A;stroke:#9A5B00}
+#kinds{grid-auto-flow:row}.kt{min-width:0}#kinds .star[aria-pressed],#kinds .star:hover{background:none}#kinds .star:hover svg{transform:scale(1.15)}.do .star{min-height:50px;border-radius:15px;background:var(--felt2);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.row em{display:inline-block;vertical-align:-2px;margin-left:5px}.row em svg{width:15px;height:15px}.grid em{position:absolute;left:9px;top:9px}#rosterL .row.on .go:hover{background:none}
+@media (max-height:519px) and (min-aspect-ratio:1/1){#card.on~#roster{--low:172px}#rosterBtn>svg:first-child{display:none}}
 </style></head><body>
 <script src="lang.js?v=2"></script>
 <canvas id="c"></canvas>
 <header id="title"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 37V22M20 30c-7 0-9-4-9-9M20 26c6 0 8-3 8-8" stroke="#C9698F" stroke-width="3.400" stroke-linecap="round" fill="none"/><circle cx="20" cy="15" r="8" fill="#F29BC6"/><circle cx="10" cy="19" r="6" fill="#F5B6D3"/><circle cx="29.500" cy="17" r="6.500" fill="#F7A9A0"/><path d="M16.800 15.500c1 1.700 4.800 1.700 6 0" stroke="#5b2b46" stroke-width="1.500" stroke-linecap="round" fill="none"/><circle cx="16.500" cy="12.800" r="1.300" fill="#3a2030"/><circle cx="23.300" cy="12.800" r="1.300" fill="#3a2030"/></svg><div><h1 data-t="Fluffy Aquarium"></h1><p data-t="Soft toys, warm water"></p></div></header>
 <a id="home" class="felt" href="https://subsakana.netlify.app/" lang="th"><span aria-hidden="true">←</span> ซับซากานะ</a>
 <aside id="card" class="felt"><div class="who" aria-live="polite"><b id="cName"></b><small id="cKind"></small><p id="cDo"></p></div><p id="cFact"></p><div class="acts"><button type="button" id="petBtn" data-t="Pet"></button><a id="cClip" class="soft" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg><span data-t="Watch the clip"></span></a><button type="button" id="cMore" class="soft" data-t="More"></button></div><button type="button" id="cardX" data-tl="Back to the whole tank">✕</button></aside>
+<section id="roster" class="felt"><button type="button" id="rosterBtn" aria-expanded="false" aria-controls="rosterL"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12c2.500-4.200 6-6 9.300-6 3 0 5.200 1.800 6.700 4l2.500-2v8l-2.500-2c-1.500 2.200-3.700 4-6.700 4-3.300 0-6.800-1.800-9.300-6z"/><circle cx="8.500" cy="11" r=".9"/></svg><b data-t="Fish in the tank"></b><span id="rosterN"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.500l5 5 5-5"/></svg></button><div id="rosterL" hidden></div></section>
 <div id="toast" role="status"></div>
 <section id="panel" class="felt" data-tl="Play"><div class="scroll">
 <div class="seg langs" role="group" data-tl="Language"><button type="button" data-lang="th" lang="th">ไทย</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ja" lang="ja">日本語</button></div>
@@ -1343,7 +1363,7 @@ function openView(a, c, d, L) {
 function bestView(a, want) { const c = centre(a), L = cam.gDist; let best = [want, .16], bs = -9; const face = a.kind === 'clam' ? a.yaw : a.yaw; for (const p of [.12, .34, .62, .95]) for (let k = -9; k <= 9; k++) { const y = want + k * .33, d = V(Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)), o = openView(a, c, d, L), s = o * 2.2 - (o < 1 ? 1.4 : 0) - Math.abs(k) * .055 - Math.max(0, .60 - Math.cos(y - face)) * .85 - Math.abs(p - (a.kind === 'clam' || a.kind === 'shrimp' ? .34 : .12)) * .75; if (s > bs) { bs = s; best = [y, p]; } } return best; }
 const wrapTo = (y, ref) => { while (y - ref > Math.PI) y -= 6.28319; while (y - ref < -Math.PI) y += 6.28319; return y; };
 function follow(a) { cam.follow = a; cam.free = true; setSlow(false); cam.gDist = clamp(a.rad * 8.4 * Math.max(1, .8 / camera.aspect), 2.1, 7); const sd = Math.sin(a.yaw - cam.yaw) > 0 ? -1 : 1, [y, p] = bestView(a, a.yaw + (a.kind === 'clam' ? .12 : .55) * sd); cam.gYaw = wrapTo(y, cam.yaw); cam.gPitch = p; cam.away = 0; cam.chk = 1.5; $('#card').classList.add('on'); selectKind(a.kind); log('follow', a.name); }
-function unfollow() { if (!cam.follow) return; cam.follow = null; $('#card').classList.remove('on'); }
+function unfollow() { if (!cam.follow) return; cam.follow = null; $('#card').classList.remove('on'); drawRoster(); }
 function setSlow(v) { cam.slow = v; $('#slow')?.setAttribute('aria-pressed', v); }
 function petIt(a, at, len = .55) { const was = a.pet > 0; a.pet = Math.max(a.pet, len); if (at) { const o = at.clone().sub(centre(a)); a.lean.x = damp(a.lean.x, clamp((o.x * Math.cos(a.yaw) - o.z * Math.sin(a.yaw)) / a.rad * 1.4, -1, 1), 8, DT || .03); a.lean.y = damp(a.lean.y, clamp(o.y / a.rad, -1, 1) * .6, 8, DT || .03); } a.petFor = (was || !at ? a.petFor ?? 0 : 0) + (DT || .03); if (a.kind !== 'clam') a.doing = 'Enjoying a stroke'; if (a.petFor > .3 && !(a.heartT > simT)) { a.heartT = simT + 1.7; a.emoT = 0; feel(a, 'heart'); log('pet', a.name); } }
 
@@ -1391,9 +1411,30 @@ const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const clean = t => String(t ?? '').replace(/\{([^|}]*)\|[^}]*\}/g, '$1');
 const epTitle = e => clean(LANG === 'th' ? e.title : e[LANG]?.title ?? e.title), epNo = n => LANG === 'ja' ? `第${n}回` : `${tr('Episode')} ${n}`, epPage = e => `${SITE}${LANG === 'th' ? '' : '?lang=' + LANG}#ep-${e.no}`;
 function kindTiles() {
-  const list = [...CORE, ...['hokke', ...Object.keys(FISH)].filter(k => here(k).length || k === sel)];
-  $('#kinds').innerHTML = list.map(k => `<button type="button" data-kind="${k}">${thumb(k)}<span>${esc(fishName(k))}</span></button>`).join('');
+  const list = starFirst([...CORE, ...['hokke', ...Object.keys(FISH)].filter(k => here(k).length || k === sel || STARS.has(k))]), f = document.activeElement?.closest?.('#kinds') && document.activeElement.dataset;
+  const html = list.map(k => `<div class="kt"><button type="button" data-kind="${k}">${thumb(k)}<span>${esc(fishName(k))}</span></button>${starBtn(k)}</div>`).join(''); if (html !== kindHtml) { kindHtml = html; $('#kinds').innerHTML = html; if (f) $('#kinds').querySelector(f.star ? `[data-star="${f.star}"]` : `[data-kind="${f.kind}"]`)?.focus({ preventScroll: true }); } drawRoster();
 }
+let kindHtml = '';
+// favourites: kept in this browser, listed first, and already in the tank on the next visit
+const STARS = new Set((() => { try { return JSON.parse(localStorage.getItem('reef-star')) ?? []; } catch { return []; } })().filter?.(k => Object.hasOwn(KINDS, k)) ?? []);
+const starFirst = l => [...l.filter(k => STARS.has(k)), ...l.filter(k => !STARS.has(k))], STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z"/></svg>';
+const starBtn = (k, word = '') => `<button type="button" class="star" data-star="${k}" aria-pressed="${STARS.has(k)}" aria-label="${esc(tr(STARS.has(k) ? 'Remove the star from {}' : 'Give {} a star', fishName(k)))}">${STAR}${word}</button>`;
+function toggleStar(k) { const on = !STARS.has(k); on ? STARS.add(k) : STARS.delete(k); try { localStorage.setItem('reef-star', JSON.stringify([...STARS])); } catch { } SFX.pop(on ? 760 : 420); if (on) { for (const a of here(k)) FX.sparkle(centre(a), 6, a.rad); say('{} has a star. It will be here next time too.', fishName(k)); window.onReef?.('star', KINDS[k].label); } kindTiles(); paint(); if (sheet?.id === 'bookS') drawBook(bookAt); }
+// everyone in the tank right now, on the left: tap a name to go there, ✕ to let it leave
+const roster = { open: false, kinds: new Set(), html: '' };
+function drawRoster() {
+  const L = ANIMALS.filter(a => !a.leaving && !a.shrink), box = $('#rosterL'); $('#rosterN').textContent = L.length; $('#roster').classList.toggle('open', roster.open); $('#rosterBtn').setAttribute('aria-expanded', roster.open); box.hidden = !roster.open; if (!roster.open) return;
+  const bye = a => `<button type="button" class="bye" data-bye="${a.id}" aria-label="${esc(tr('Take {} out', nm(a)))}">✕</button>`, on = a => cam.follow === a ? ' on' : '', groups = starFirst([...new Set(['hokke', ...Object.keys(FISH), ...CORE])]).map(k => [k, L.filter(a => a.kind === k)]).filter(g => g[1].length);
+  const html = groups.map(([k, l]) => {
+    const n = esc(fishName(k)) + (STARS.has(k) ? `<em>${STAR}</em>` : ''), one = l.length === 1, open = roster.kinds.has(k);
+    if (one) return `<div class="row${on(l[0])}"><button type="button" class="go" data-see="${l[0].id}">${thumb(k)}<span>${n}</span></button>${bye(l[0])}</div>`;
+    return `<div class="row${open ? '' : l.map(on).join('')}"><button type="button" class="go" data-group="${k}" tabindex="-1">${thumb(k)}<span>${n}<small>${tr('{} in the tank', l.length)}</small></span></button><button type="button" class="more" data-group="${k}" aria-expanded="${open}" aria-label="${esc(fishName(k))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></div>` + (open ? `<div class="sub">${l.map((a, i) => `<div class="row${on(a)}"><button type="button" class="go" data-see="${a.id}"><span>${esc(KINDS[k].book ? `${fishName(k)} ${a.no}` : a.name === KINDS[k].label ? `${fishName(k)} ${i + 1}` : a.name)}</span></button>${bye(a)}</div>`).join('')}<button type="button" class="all" data-byeall="${k}">${tr('Take all {} out', l.length)}</button></div>` : '');
+  }).join('') + `<button type="button" class="add" data-addfish>${tr('Add more fish')}</button>`;
+  if (html === roster.html) return; roster.html = html;
+  const f = document.activeElement, had = box.contains(f), key = had && Object.entries(f.dataset)[0], at = had && [...box.querySelectorAll('button')].indexOf(f), y = box.scrollTop; box.innerHTML = html; box.scrollTop = y;
+  if (had) { const B = [...box.querySelectorAll('button')]; (B.find(b => b.dataset[key[0]] === key[1] && b.tabIndex >= 0) ?? B[Math.min(at, B.length - 1)])?.focus({ preventScroll: true }); }
+}
+function openRoster(v) { roster.open = v; roster.html = ''; if (v && small() && innerHeight > innerWidth) openPanel(false); drawRoster(); layShift(); }
 let cardFor = null;
 function fillCard(a) {
   $('#cDo').textContent = show(a.doing); if (cardFor === a.id + LANG) return; cardFor = a.id + LANG;
@@ -1409,13 +1450,13 @@ function openBook(k = null) { openSheet('#bookS'); drawBook(k); }
 function drawBook(k) {
   const box = $('#bookS .body'), back = $('#bookS .back'); if (!k && bookAt === null) box.dataset.y = 0; if (k && !bookAt) box.dataset.y = box.scrollTop; bookAt = k; back.hidden = !k;
   if (!k) {
-    const tile = k => `<button type="button" data-show="${k}">${thumb(k)}<span>${esc(fishName(k))}</span>${here(k).length ? `<i title="${tr('In the tank')}"></i>` : ''}</button>`, groups = new Map();
+    const tile = k => `<button type="button" data-show="${k}">${thumb(k)}<span>${esc(fishName(k))}</span>${here(k).length ? `<i title="${tr('In the tank')}"></i>` : ''}${STARS.has(k) ? `<em>${STAR}</em>` : ''}</button>`, groups = new Map();
     for (const k of bookKinds()) { const e = fishOf(k).ep, n = e?.no ?? 999; groups.has(n) ? groups.get(n).push(k) : groups.set(n, [k]); }
     box.innerHTML = `<p class="lead">${tr(bookFail ? 'The fish book could not load. Please refresh.' : 'Every fish from our clips. Tap one to meet it.')}</p>` + [...groups].sort((a, b) => b[0] - a[0]).map(([n, l]) => `<h3>${n === 999 ? tr('Clip coming soon') : `${epNo(n)} <small>${esc(epTitle(EPS.find(e => e.no === n)))}</small>`}</h3><div class="grid">${l.map(tile).join('')}</div>`).join('') + `<h3>${tr('Regulars of the tank')}</h3><div class="grid">${CORE.map(tile).join('')}</div>`;
     box.scrollTop = +box.dataset.y || 0; return;
   }
   const f = fishOf(k), n = here(k).length, e = f.ep, L = e?.links ?? {}, P = [['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['facebook', 'Facebook'], ['instagram', 'Instagram']];
-  box.innerHTML = `<div class="one-fish">${thumb(k)}<div><h3>${esc(f.n)}</h3>${f.jp ? `<p class="jp" lang="ja">${esc(f.jp)}</p>` : ''}${f.sci ? `<p class="sci">${tr('Scientific name')}: ${/^[A-Z][a-z]+ [a-z]/.test(f.sci) ? `<em>${esc(f.sci)}</em>` : esc(f.sci)}</p>` : ''}<p class="tx">${esc(f.d)}</p><div class="do">${n ? `<button type="button" class="main" data-visit="${k}">${tr('Go and see it')}</button><button type="button" class="soft" data-out="${k}">${tr('Take it out')}</button>` : `<button type="button" class="main" data-in="${k}">${tr('Let it into the tank')}</button>`}</div></div>
+  box.innerHTML = `<div class="one-fish">${thumb(k)}<div><h3>${esc(f.n)}</h3>${f.jp ? `<p class="jp" lang="ja">${esc(f.jp)}</p>` : ''}${f.sci ? `<p class="sci">${tr('Scientific name')}: ${/^[A-Z][a-z]+ [a-z]/.test(f.sci) ? `<em>${esc(f.sci)}</em>` : esc(f.sci)}</p>` : ''}<p class="tx">${esc(f.d)}</p><div class="do">${n ? `<button type="button" class="main" data-visit="${k}">${tr('Go and see it')}</button><button type="button" class="soft" data-out="${k}">${tr('Take it out')}</button>` : `<button type="button" class="main" data-in="${k}">${tr('Let it into the tank')}</button>`}${starBtn(k, `<span>${tr(STARS.has(k) ? 'Starred' : 'Give it a star')}</span>`)}</div></div>
 ${e ? `<div class="clip"><a href="${esc(L.youtube || epPage(e))}" target="_blank" rel="noopener" data-clip="youtube" data-fish="${esc(KINDS[k].label)}" tabindex="-1" aria-hidden="true"><img src="../${esc(e.cover)}" alt="" loading="lazy"></a><div><small>${epNo(e.no)} · ${esc(e.length)}</small><b>${esc(epTitle(e))}</b><nav>${P.filter(([p]) => L[p]).map(([p, t], i) => `<a href="${esc(L[p])}" target="_blank" rel="noopener" data-clip="${p}" data-fish="${esc(KINDS[k].label)}">${i ? t : tr('Watch the clip') + ' · ' + t}</a>`).join('')}<a href="${epPage(e)}" data-clip="site" data-fish="${esc(KINDS[k].label)}">${tr('Details and sources')}</a></nav></div></div>` : `<div class="clip" style="grid-template-columns:1fr"><div>${f.soon ? `<b>${tr('Clip coming soon')}</b>` : ''}<nav><a href="${SITE}${LANG === 'th' ? '' : '?lang=' + LANG}" data-clip="site" data-fish="${esc(KINDS[k].label)}">${tr('All our episodes')}</a></nav></div></div>`}</div>`;
   box.scrollTop = 0;
 }
@@ -1425,6 +1466,10 @@ document.addEventListener('click', e => {
   if (d.lang) setLang(d.lang); if (b.classList.contains('x')) closeSheets(); if (b.classList.contains('back')) drawBook(null);
   if (d.show) sheet?.id === 'bookS' ? drawBook(d.show) : openBook(d.show); if (d.visit) meet(d.visit);
   if (d.in) { const a = addOne(d.in); if (a) { sel = d.in; kindTiles(); paint(); meet(d.in); } } if (d.out) { while (here(d.out).length) removeOne(d.out); drawBook(d.out); }
+  if (b.id === 'rosterBtn') { openRoster(!roster.open); SFX.pop(420); } const who = id => ANIMALS.find(a => a.id === +id && !a.leaving);
+  if (d.see) { const a = who(d.see); if (a) { if (small()) openRoster(false); follow(a); } } if (d.bye) { const a = who(d.bye); if (a) removeOne(a.kind, a); } if (d.byeall) for (const a of here(d.byeall)) removeOne(a.kind, a);
+  if (d.star) toggleStar(d.star);
+  if (d.group) { roster.kinds.has(d.group) ? roster.kinds.delete(d.group) : roster.kinds.add(d.group); drawRoster(); } if (d.addfish !== undefined) openBook();
   if (d.ratio) { photoRatio = d.ratio; takePhoto(); } if (d.vote) castVote(d.vote);
 });
 // ───────────────────────── VOTE FOR THE NEXT FISH ─────────────────────────
@@ -1440,9 +1485,9 @@ async function castVote(id) { if (mine() || VOTE.busy) return; VOTE.busy = true;
 async function openVote() { voteMsg = ''; openSheet('#voteS'); drawVote(); if (mine()) try { votes = await askVotes({}); drawVote(); } catch { voteMsg = 'Results could not load right now.'; drawVote(); } }
 fetch('vote.json', { cache: 'no-cache' }).then(r => r.json()).then(v => { if (!v.api) return; VOTE = v; $('#vote').hidden = false; }).catch(() => { });
 // load the channel's data, then let three fish from the clips drop by
-const visitors = () => { const has = new Set(ANIMALS.map(a => a.kind)), all = bookKinds().filter(k => !has.has(k) && k !== 'hokke'); if (TEST) return ['maguro', 'ryukin', 'houbou'].filter(k => all.includes(k)); const out = []; while (out.length < 3 && all.length) out.push(all.splice(Math.floor(Math.random() * all.length), 1)[0]); return out; };
+const visitors = () => { const has = new Set(ANIMALS.map(a => a.kind)), all = bookKinds().filter(k => !has.has(k) && k !== 'hokke'); if (TEST && !STARS.size) return ['maguro', 'ryukin', 'houbou'].filter(k => all.includes(k)); const out = all.filter(k => STARS.has(k)).slice(0, BOOK_MAX - 2); for (const k of out) all.splice(all.indexOf(k), 1); while (out.length < 3 && all.length) out.push(all.splice(Math.floor(Math.random() * all.length), 1)[0]); return out; };
 { const s = document.createElement('script'); s.src = '../data.js'; s.onload = () => { try { WORDS_ = WORDS; EPS = EPISODES; } catch { bookFail = true; } cardFor = null;
-    visitors().forEach((k, i) => { const a = makeAnimal(k, FISH[k].k ?? .80), at = [[-.9, 3.5, 1.6], [3.1, 2.6, 1.4], [-3.0, 1.5, 2.0]][i]; a.pos.set(...at); a.yaw = rr(-1, 1); a.grow = .02; });
+    visitors().forEach((k, i) => { const a = makeAnimal(k, FISH[k].k ?? .80), at = [[-.9, 3.5, 1.6], [3.1, 2.6, 1.4], [-3.0, 1.5, 2.0]][i]; a.pos.set(...(at ?? [rr(-3, 3), rr(2.6, 3.8), rr(1.6, 2.4)])); if (!at) { const q = freeSpot(a, V(0, 2.4, 1.4), 1.2, 3.4, 60); if (q) a.pos.copy(q); } a.yaw = rr(-1, 1); a.grow = .02; });
     if (night) setNight(true); kindTiles(); paint(); redrawSheets(); window.reef && (window.reef.ready = true); }; s.onerror = () => { bookFail = true; if (window.reef) window.reef.ready = true; }; document.head.append(s); }
 function swatch(c) { const [, p, a, b, d] = c; return p === 1 ? `radial-gradient(circle at 30% 34%,${b} 0 13%,transparent 14%),radial-gradient(circle at 68% 42%,${b} 0 15%,transparent 16%),radial-gradient(circle at 44% 74%,${b} 0 14%,transparent 15%),${a}` : p === 2 ? `repeating-linear-gradient(90deg,${a} 0 7px,${b} 7px 12px)` : p === 3 ? `linear-gradient(170deg,${a} 0 52%,${b} 54%)` : sel === 'clown' ? `linear-gradient(90deg,${a} 0 26%,${b} 27% 41%,${a} 42% 60%,${b} 61% 75%,${a} 76% 88%,${d} 89%)` : sel === 'blue' ? `linear-gradient(115deg,${a} 0 40%,${d} 41% 60%,${a} 61% 78%,${b} 79%)` : sel === 'chromis' ? `linear-gradient(180deg,${a} 0 55%,${b} 72%)` : sel === 'hokke' || KINDS[sel].S?.mk.some(m => m[0] === 2) ? `linear-gradient(180deg,transparent 62%,${b} 78%),repeating-linear-gradient(90deg,${a} 0 6px,${d} 6px 10px)` : sel === 'shrimp' ? `linear-gradient(180deg,${a} 0 30%,${b} 31% 45%,${a} 46% 72%,${d} 73%)` : KINDS[sel].book ? `linear-gradient(180deg,${a} 0 46%,${b} 64%)` : sel === 'clam' ? `radial-gradient(circle at 50% 42%,#FFE3E8 0 14%,${a} 15% 40%,${b} 41% 58%,${d} 59%)` : `linear-gradient(180deg,${a} 0 70%,${d})`; }
 function selectKind(k) { sel = k; kindTiles(); paint(); }
@@ -1457,8 +1502,8 @@ function addOne(k) {
   else { const s = R() < .5 ? -1 : 1; a.pos.set(s * 6.6, rr(2.4, 4), rr(.6, 1.8)); a.yaw = -s * 1.57; a.speed = .8; if (k !== 'chromis') { a.arriving = true; run(a, function* () { try { a.doing = 'Just arriving'; yield* go(a, V(s * 3.4, 2.9, 1.6), { near: .7, t: 7, v: 1.5 }); } finally { a.arriving = false; } }()); } if (night) a.pos.x = s * 5; }
   say('{} moved in', a); kindTiles(); paint(); return a;
 }
-function removeOne(k) {
-  const L = here(k), a = L[L.length - 1]; if (!a) return; if (cam.follow === a) VIEWS.whole(); if (hand.drag?.a === a) grabEnd(); log('remove', a.name); say('{} waves goodbye', a); cancel(a);
+function removeOne(k, a = here(k).at(-1)) {
+  if (!a || a.leaving) return; if (cam.follow === a) VIEWS.whole(); if (hand.drag?.a === a) grabEnd(); log('remove', a.name); say('{} waves goodbye', a); cancel(a);
   if (k === 'clam' || k === 'shrimp') { FX.bubbles(centre(a), 14, .3); a.leaving = true; a.shrink = true; } else { a.leaving = true; const s = a.pos.x > 0 ? 1 : -1; run(a, function* () { a.doing = 'Off to see the wide sea'; yield* go(a, V(s * 7.6, a.pos.y + .8, Math.max(a.pos.z, .8)), { near: .8, t: 7, v: 2 }); a.shrink = true; for (;;) yield; }()); } kindTiles(); paint();
 }
 function wear(i) { const L = here(sel); if (!L.length) return; let a = cam.follow && cam.follow.kind === sel ? cam.follow : null; if (!a) { turnCoat[sel] = ((turnCoat[sel] ?? -1) + 1) % L.length; a = L[turnCoat[sel]]; } setCoat(a, i); lastCoat[sel] = i; FX.sparkle(centre(a), 7, a.rad); feel(a, 'note'); say('{}: {}', a, tr(COATS[sel][i][0])); log('coat', a.name); paint(); }
@@ -1471,7 +1516,7 @@ function setTime(n) { if (night !== n) setNight(n); document.querySelectorAll('[
 function setSound(v) { SFX.set(v); for (const b of document.querySelectorAll('[data-sound]')) b.setAttribute('aria-pressed', v); $('#soundNote').textContent = tr(v ? 'On' : 'Off'); }
 const small = () => innerWidth < 760 || innerHeight < 520;
 function openPanel(v) { $('#panel').classList.toggle('open', v); $('#panel').inert = !v; $('#play').setAttribute('aria-expanded', v); document.body.classList.toggle('panel', v); layShift(); }
-function layShift() { const v = $('#panel').classList.contains('open'); shift.gx = v && !small() ? 150 : 0; shift.gy = v && small() && innerHeight > innerWidth ? $('#panel').offsetHeight * .5 : 0; if (v && small() && innerWidth > innerHeight) shift.gx = $('#panel').offsetWidth * .5; }
+function layShift() { const v = $('#panel').classList.contains('open'); shift.gx = small() ? 0 : (v ? 150 : 0) - (roster.open ? 138 : 0); shift.gy = v && small() && innerHeight > innerWidth ? $('#panel').offsetHeight * .5 : 0; if (v && small() && innerWidth > innerHeight) shift.gx = $('#panel').offsetWidth * .5; }
 addEventListener('resize', layShift);
 const tap = (s, f) => $(s).addEventListener('click', f);
 tap('#play', () => { openPanel(!$('#panel').classList.contains('open')); SFX.pop(420); }); tap('#feed', () => { feed(); say('Dinner is served'); }); tap('#spa', spaTime); tap('#tidy', tidy); tap('#less', () => removeOne(sel)); tap('#more', () => addOne(sel)); tap('#match', matchAll);

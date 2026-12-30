@@ -54,7 +54,7 @@
   words(); addEventListener('reeflang', words);
 
   /* ปุ่มในหน้า */
-  const BUTTONS = { feed: 'reef_feed', spa: 'reef_spa', tidy: 'reef_tidy', next: 'reef_look', whole: 'reef_look', above: 'reef_look', slow: 'reef_look', play: 'reef_panel', keeper: 'reef_open_keeper', home: 'reef_back_home', book: 'reef_book', book2: 'reef_book', cMore: 'reef_book', vote: 'reef_vote_open' };
+  const BUTTONS = { feed: 'reef_feed', spa: 'reef_spa', tidy: 'reef_tidy', next: 'reef_look', whole: 'reef_look', above: 'reef_look', slow: 'reef_look', play: 'reef_panel', keeper: 'reef_open_keeper', home: 'reef_back_home', book: 'reef_book', book2: 'reef_book', cMore: 'reef_book', rosterBtn: 'reef_list', vote: 'reef_vote_open' };
   document.addEventListener('click', e => {
     const b = e.target.closest('button,a'); if (!b || GAME || b.closest('#ck')) return; const d = b.dataset;
     if (d.clip) send('reef_clip', { fish: d.fish, button: d.clip }); else if (d.lang) send('reef_language', { button: d.lang });
@@ -62,7 +62,7 @@
     else if (d.time) send('reef_time', { button: d.time }); else if (d.water) send('reef_water', { button: d.water }); else if (d.mode) send('reef_hand', { button: d.mode }); else if (d.sound !== undefined) send('reef_sound', { button: b.getAttribute('aria-pressed') === 'true' ? 'on' : 'off' });
   });
   /* การเล่นกับสัตว์ หน้าเล่นเรียก onReef ทุกครั้งที่มีเหตุการณ์ เลือกเก็บเฉพาะที่คนทำเอง */
-  const PLAY = { pet: 'reef_pet', follow: 'reef_follow', grab: 'reef_drag', nibble: 'reef_call', coat: 'reef_coat', match: 'reef_coat', add: 'reef_add', remove: 'reef_remove' }, last = {};
+  const PLAY = { pet: 'reef_pet', follow: 'reef_follow', grab: 'reef_drag', nibble: 'reef_call', coat: 'reef_coat', match: 'reef_coat', add: 'reef_add', star: 'reef_star', remove: 'reef_remove' }, last = {};
   window.onReef = (what, who) => {
     if (what === 'photo' || what === 'share') return send('reef_' + what, { button: who }); if (what === 'vote') return send('reef_vote', { fish: who });
     if (!PLAY[what]) return; const fish = window.reef?.ANIMALS.find(a => a.name === who)?.K.label ?? window.reef?.KINDS[who]?.label ?? who, k = what + fish, now = performance.now();

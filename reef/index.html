@@ -71,7 +71,6 @@ h2:first-child{margin-top:4px}
 #toast{position:fixed;left:50%;top:26px;transform:translate(-50%,-14px);background:rgba(75,42,68,.90);color:#FFF6EA;font-size:14.500px;font-weight:600;padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:5;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #home{left:max(20px,env(safe-area-inset-left));top:calc(max(20px,env(safe-area-inset-top)) + 80px);min-height:48px;padding:0 20px;display:flex;align-items:center;gap:7px;border-radius:24px;color:var(--pick);font-weight:700;font-size:15px;text-decoration:none}
-#keeper{box-sizing:border-box;text-decoration:none;color:var(--pick);background:#FBD9C6;min-height:54px;margin:10px 0 12px}#keeper:hover{background:#F8CBB3}
 #home::before{inset:4px;border-radius:20px}#home:hover{background:#fff}#home:focus-visible{outline:3px solid #2B6FD6;outline-offset:2px}
 @media (max-width:759px),(max-height:519px){#home{left:auto;right:12px;top:max(12px,env(safe-area-inset-top));height:56px;padding:0 16px;font-size:14px}
 #title{padding:9px 18px 9px 13px;border-radius:20px;left:12px;top:max(12px,env(safe-area-inset-top))}#title::before{inset:4px;border-radius:16px}#title svg{width:30px;height:30px}h1{font-size:18px}#title p{font-size:12px}
@@ -165,7 +164,6 @@ body.panel #card #cFact,body.panel #cMore{display:none}
 <div id="toast" role="status"></div>
 <section id="panel" class="felt" data-tl="Play"><div class="scroll">
 <div class="seg langs" role="group" data-tl="Language"><button type="button" data-lang="th" lang="th">ไทย</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ja" lang="ja">日本語</button></div>
-<a id="keeper" href="keeper/" class="soft wide"><b data-t="Play the reef keeper game"></b><span aria-hidden="true">›</span></a>
 <h2 data-t="Things to do"></h2>
 <button type="button" id="feed" class="main"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="9.500" r="2.400"/><circle cx="10.500" cy="15.500" r="2.600"/><circle cx="17" cy="17.500" r="1.700"/></svg><span data-t="Feed the fish"></span></button>
 <div class="two"><button type="button" id="book" class="soft pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13.500c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500zM12 6.500V20"/></svg><b data-t="Fish book"></b></button><button type="button" id="photo" class="soft pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.500L9 5.500h6L16.500 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.400"/></svg><b data-t="Take a photo"></b></button><button type="button" id="spa" class="soft"><b data-t="Spa time"></b><small data-t="A fish gets a scrub"></small></button><button type="button" id="tidy" class="soft"><b data-t="Tidy up"></b><small data-t="Put it all back"></small></button></div>

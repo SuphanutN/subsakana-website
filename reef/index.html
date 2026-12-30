@@ -7,7 +7,7 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#52A6C0;font-family:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","Nunito","Varela Round","Segoe UI",system-ui,sans-serif}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
-#load{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font-size:18px;pointer-events:none;text-align:center;padding:24px}
+#load,#loadX{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font-size:18px;pointer-events:none;text-align:center;padding:24px}
 :root{--felt:#FDF6EA;--felt2:#F4E5D1;--ink:#5B3A2E;--soft:#8A6655;--red:#DA512C;--red2:#B23D1D;--stitch:#E8BFA2;--pick:#B5371A}
 body{color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
@@ -118,7 +118,7 @@ body.panel #card{bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 62px)
 
 <script type="module">
 // ───────────────────────── BOOT ─────────────────────────
-const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js')
+const THREE = await import('./three.module.min.js').catch(() => import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'))
   .catch(() => import('https://unpkg.com/three@0.170.0/build/three.module.min.js'));
 THREE.ColorManagement.enabled = false;            // all colours below are plain screen colours
 const QS = new URLSearchParams(location.search), TEST = QS.has('test');
@@ -135,7 +135,7 @@ const glc = h => { const c = hex(h); return `vec3(${c.r.toFixed(4)},${c.g.toFixe
 
 const canvas = $('#c');
 const context = canvas.getContext('webgl2', { alpha: false, antialias: true, depth: true, stencil: false, powerPreference: 'high-performance' });
-if (!context) { $('#load').textContent = 'This toy needs WebGL 2. Please try a recent Chrome, Edge, Firefox or Safari.'; throw new Error('no webgl2'); }
+if (!context) { $('#load').textContent = 'This toy needs 3D graphics (WebGL 2), which this browser has switched off or does not support. Please try a recent Chrome, Edge, Firefox or Safari.'; $('#load').id = 'loadX'; throw new Error('no webgl2'); }
 const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, powerPreference: 'high-performance' });
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 let maxPR = Math.min(window.devicePixelRatio || 1, 1.5), curPR = maxPR;

@@ -23,6 +23,55 @@ document.head.append(Object.assign(document.createElement('script'), { src: 'htt
 
 const EPISODES = [
   {
+    no: 27,
+    title: 'ปลาชื่อ {อายุ|あゆ} แต่อยู่แค่ปีเดียว',
+    ask: 'ปลาอะไรชื่ออายุ อยู่แค่ปีเดียว แถมตัวหอมเหมือนแตงโม',
+    cover: 'img/ep-27.webp', length: '1:24', date: '31 ธ.ค. 2026',
+    refs: [
+      "JapanKnowledge. (2002). *季節のことば: 鮎*. https://japanknowledge.com/articles/kkotoba/26.html",
+      "Zhang, C.-H., Shirai, T., Suzuki, T., & Hirano, T. (1992). Studies on the odor of fishes-IV. Lipoxygenase-like activity and formation of characteristic aroma compounds from wild and cultured ayu. *Nippon Suisan Gakkaishi, 58*(5), 959–964. https://doi.org/10.2331/suisan.58.959",
+      "金光究. (2011). *アユ*. いばらき魚顔帳. 茨城県. https://www.pref.ibaraki.jp/nourinsuisan/naisuishi/documents/013_ayu.pdf",
+      "神奈川県. (2026). *淡水魚類図鑑 アユ*. https://www.pref.kanagawa.jp/docs/a4y/images/ayu.html",
+      "観光庁. (n.d.). *Ayu cuisine*. https://www.mlit.go.jp/tagengo-db/common/001928127.pdf",
+      "観光庁. (n.d.). *Freshwater fish*. https://www.mlit.go.jp/tagengo-db/common/001562250.pdf",
+      "国土交通省中村河川国道事務所. (n.d.). *しまんとがわ水族館 いきもの図鑑: アユ*. https://www.skr.mlit.go.jp/nakamura/shimantogawa-aquarium/zukanpage/zukan_ayu.html",
+      "食品安全委員会. (2010). *食品により媒介される感染症等に関する文献調査報告書: 横川吸虫*. https://www.fsc.go.jp/sonota/hazard/H22_30.pdf",
+      "北海道立総合研究機構. (n.d.). *アユ*. https://www.hro.or.jp/upload/36077/o7u1kr00000005lc.pdf",
+    ],
+    points: [
+      'ส่วนใหญ่อยู่แค่ปีเดียว คนญี่ปุ่นเลยเรียกอีกชื่อว่าเน็งเงียว แปลว่าปลาปีเดียว',
+      'อีกชื่อคือโคเงียว ปลาหอม ตัวสดๆ กลิ่นคล้ายแตงโม มาจากไขมันในตัวที่ถูกเอนไซม์ย่อย',
+      'หวงถิ่นราว 1 ตารางเมตร ใครล้ำเข้ามาพุ่งชน คนตกปลาเลยใช้ปลาอายุเป็นๆ เป็นตัวล่อ',
+      'ชิโอยากิ หรือย่างเกลือ เสียบไม้ให้ตัวโค้งเหมือนกำลังว่าย ส่วนกินดิบไม่ได้ เพราะอาจมีพยาธิ',
+    ],
+    en: {
+      title: 'The fish called {ayu|あゆ}, “age” in Thai, lives just one year',
+      ask: 'Which fish sounds like “age” in Thai, lives for one year and smells like watermelon?',
+      points: [
+        'Most live for just one year, so Japan also calls it nengyo, “one-year fish”',
+        'Another name is kogyo, “fragrant fish”. Fresh ones smell like watermelon, from body fats broken down by enzymes',
+        'It guards about one square metre and rams intruders, so anglers send in a live ayu as a decoy',
+        'Shioyaki, grilled with salt, is skewered in a curve as if swimming. Don\'t eat it raw: it may carry parasites',
+      ],
+    },
+    ja: {
+      title: 'タイ語で「年齢」という名の魚、アユは1年しか生きない',
+      ask: 'タイ語で「年齢」と聞こえて、1年しか生きず、スイカの香りがする魚は？',
+      points: [
+        'ほとんどが1年しか生きないので「年魚（ねんぎょ）」とも呼ばれます',
+        'もう一つの名前は「香魚（こうぎょ）」。スイカのような香りは、体内の脂肪が酵素で分解されたもの',
+        '約1平方メートルの縄張りを守り、侵入者に体当たり。この習性を使うのが「友釣り」',
+        '塩焼きは泳いでいるように曲げて串を打ちます。寄生虫がいることがあるので、生では食べないで',
+      ],
+    },
+    links: {
+      facebook: 'https://www.facebook.com/reel/1508308008034735',
+      instagram: 'https://www.instagram.com/reel/DhmdYZlthfV/',
+      tiktok: 'https://www.tiktok.com/@subsakana/video/7725333019417955590',
+      youtube: 'https://www.youtube.com/shorts/NmhqJv0tnQE',
+    },
+  },
+  {
     no: 26,
     title: 'ปลาในทอดมันปลากราย เป็นญาติปลาตะพัด',
     ask: 'คนญี่ปุ่นเรียกปลากรายว่าปลาดุก แต่จริงๆ เป็นญาติกับใคร',
@@ -1399,4 +1448,14 @@ const WORDS = [
   { th: 'อินทรีจุด', sci: 'Scomberomorus guttatus', d: 'จุดกลมๆ ราว 3 แถวข้างตัว', ep: 23,
     en: { n: 'Pla insi jut', d: 'Round spots in about three rows along the side' },
     ja: { n: 'プラー・インシー・ジュット', d: '丸い斑点が体の横に3列ほど並ぶ' } },
+
+  { th: 'ปลาอายุ', jp: 'あゆ', sci: 'Plecoglossus altivelis', d: 'ปลาแม่น้ำที่ส่วนใหญ่อยู่แค่ปีเดียว ตัวสดๆ กลิ่นคล้ายแตงโม หวงถิ่นมาก', ep: 27,
+    en: { n: 'Ayu', d: 'A river fish that mostly lives for just one year. Fresh ones smell like watermelon, and it guards its patch fiercely' },
+    ja: { d: 'ほとんどが1年しか生きない川魚。新鮮なものはスイカのような香り。縄張り意識が強い' } },
+  { th: 'เน็งเงียว', jp: '年魚', sci: 'Plecoglossus altivelis', d: 'อีกชื่อของปลาอายุ แปลว่าปลาปีเดียว', ep: 27,
+    en: { n: 'Nengyo', d: 'Another name for ayu. Means “one-year fish”' },
+    ja: { y: 'ねんぎょ', d: 'アユの別名。1年しか生きないことから' } },
+  { th: 'โคเงียว', jp: '香魚', sci: 'Plecoglossus altivelis', d: 'อีกชื่อของปลาอายุ แปลว่าปลาหอม', ep: 27,
+    en: { n: 'Kogyo', d: 'Another name for ayu. Means “fragrant fish”' },
+    ja: { y: 'こうぎょ', d: 'アユの別名。スイカのような香りから' } },
 ];

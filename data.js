@@ -23,6 +23,51 @@ document.head.append(Object.assign(document.createElement('script'), { src: 'htt
 
 const EPISODES = [
   {
+    no: 28,
+    title: 'ปลาในคลิป ลูบเล่นได้แล้วใน "อควาเรียมขนฟู"',
+    ask: 'ถ้าปลาจากคลิปกลายเป็นตุ๊กตาขนฟู อยากลูบตัวไหนก่อน',
+    cover: 'img/ep-28.webp', length: '1:05', date: '31 ธ.ค. 2026',
+    refs: [
+      "Manning, A. J. (2024, September 26). *An idea with legs*. The Harvard Gazette. https://news.harvard.edu/gazette/story/2024/09/an-idea-with-legs/",
+      "WWFジャパン. (2021, September 9). *マグロという生物*. https://www.wwf.or.jp/activities/basicinfo/63.html",
+    ],
+    points: [
+      'เล่นฟรีบนเว็บ ไม่ต้องโหลดแอป กดเมนู "เล่นกับปลา" ในเว็บนี้ได้เลย แนะนำให้เล่นในคอม แต่มือถือก็ได้',
+      'ลูบ อุ้ม ให้อาหาร พาไปสปา หรือกดเป็นกลางคืนแล้วถ่ายรูปเก็บไว้',
+      'แต่ละตัวว่ายตามนิสัยจริง มากุโระว่ายไม่หยุดทั้งกลางวันกลางคืน ส่วนโฮโบใช้ 6 ขาเดินบนทราย',
+      'สมุดปลามีให้เลือกกว่า 60 ชนิด อ่านเรื่อง ดูคลิป แล้วปล่อยลงตู้ ชอบตัวไหนติดดาวไว้ได้',
+      'ไอเดียและ prompt ตั้งต้นมาจากเพจ HiSodium.57 (Instagram: hisodium.57)',
+    ],
+    en: {
+      title: 'Stroke the fish from our clips in “Fluffy Aquarium”',
+      ask: 'If the fish from our clips turned into fluffy toys, which one would you stroke first?',
+      points: [
+        'Free to play on the web, no app to download. Tap “Play” in the menu here. Best on a computer, but it works on your phone too',
+        'Stroke them, pick them up, feed them, take one to the spa, or switch to night and take a photo',
+        'Each one moves the way the real fish does: maguro (tuna) never stops swimming, and hobo (sea robin) walks on the sand with six legs',
+        'Over 60 kinds in the fish book. Read about one, watch its clip, let it into the tank, and give your favorite a star',
+        'The idea and the starting prompt came from the page HiSodium.57 (Instagram: hisodium.57)',
+      ],
+    },
+    ja: {
+      title: '動画の魚をなでられる「ふわふわ水族館」',
+      ask: '動画の魚がふわふわのぬいぐるみになったら、どの子からなでたい？',
+      points: [
+        'ウェブで無料、アプリのダウンロードは不要です。このサイトのメニューから遊べます。おすすめはパソコン、スマホでも遊べます',
+        'なでる、持ち上げる、エサをやる、スパに連れて行く。夜にして写真を撮ることもできます',
+        '泳ぎ方は本物の習性に合わせてあります。マグロは昼も夜も泳ぎ続け、ホウボウは6本の足で砂の上を歩きます',
+        'おさかな図鑑は60種類以上。説明を読んで、動画を見て、水槽へ。お気に入りには星をつけられます',
+        'アイデアと元のプロンプトは、HiSodium.57さん（Instagram: hisodium.57）のページから',
+      ],
+    },
+    links: {
+      facebook: 'https://www.facebook.com/reel/2353404845442865',
+      instagram: 'https://www.instagram.com/reel/DhmnTH5n_NM/',
+      tiktok: 'https://www.tiktok.com/@subsakana/video/7725356107459251476',
+      youtube: 'https://www.youtube.com/shorts/S8U9iUAXX_g',
+    },
+  },
+  {
     no: 27,
     title: 'ปลาชื่อ {อายุ|あゆ} แต่อยู่แค่ปีเดียว',
     ask: 'ปลาอะไรชื่ออายุ อยู่แค่ปีเดียว แถมตัวหอมเหมือนแตงโม',

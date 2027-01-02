@@ -93,8 +93,8 @@ const EPISODES = [
     },
     links: {
       facebook: 'https://www.facebook.com/reel/1040904791824492',
-      instagram: 'https://www.instagram.com/reel/DhnLcGwhzn1/',
-      tiktok: 'https://www.tiktok.com/@subsakana/video/7724262060657331477',
+      instagram: 'https://www.instagram.com/reel/DhrcTDXpTD9/',
+      tiktok: 'https://www.tiktok.com/@subsakana/video/7726051135106206994',
       youtube: 'https://www.youtube.com/watch?v=kdGYdb2DjPw',
     },
   },

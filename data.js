@@ -23,6 +23,52 @@ document.head.append(Object.assign(document.createElement('script'), { src: 'htt
 
 const EPISODES = [
   {
+    no: 19,
+    title: '{ฉลามวาฬ|ジンベエザメ} อ้าปากกว้างขนาดนี้ กินอะไร ที่{ไคยูคัง|海遊館} โอซาก้า',
+    ask: 'ปลาที่ใหญ่ที่สุดในโลก อ้าปากกว้างขนาดนี้ กินอะไร',
+    cover: 'img/ep-19.webp', length: '0:48', date: '2 ม.ค. 2027',
+    refs: [
+      "Motta, P. J., Maslanka, M., Hueter, R. E., Davis, R. L., de la Parra, R., Mulvany, S. L., Habegger, M. L., Strother, J. A., Mara, K. R., Gardiner, J. M., Tyminski, J. P., & Zeigler, L. D. (2010). Feeding anatomy, filter-feeding rate, and diet of whale sharks Rhincodon typus during surface ram filter feeding off the Yucatan Peninsula, Mexico. *Zoology, 113*(4), 199–212. https://doi.org/10.1016/j.zool.2009.12.001",
+      "宇野正樹. (2024, May 3). *謎に包まれた世界最大の魚類ジンベエザメに会いたい｜海遊館（大阪府）*. サライ.jp. https://serai.jp/hobby/1183920",
+      "海遊館. (n.d.). *入館料・チケット*. Retrieved December 28, 2026, from https://www.kaiyukan.com/info/ticket/kaiyukan/",
+    ],
+    points: [
+      'ฉลามวาฬคือปลาที่ใหญ่ที่สุดในโลก แต่อาหารหลักคือแพลงก์ตอนตัวจิ๋ว',
+      'ว่ายอ้าปากที่ผิวน้ำ แล้วกรองอาหารออกจากน้ำ งานวิจัยประเมินว่าตัวยาว 6 เมตร กรองน้ำได้ราว 600 ตันในหนึ่งชั่วโมง',
+      'ที่ไคยูคัง ชั้นบนเห็นปาก เดินวนลงมาไม่ถึง 20 นาที ตู้เดียวกันแต่เห็นใต้ท้อง',
+      'ตั๋วเข้าตามรอบเวลา วันที่ไปซื้อตอนบ่ายโมง ได้เข้าบ่ายสองสิบห้า จองออนไลน์ไว้ก่อนดีกว่า',
+      'อีก 6 อควาเรียมที่คนรักปลาต้องไป อยู่ในตอนที่ 16',
+    ],
+    en: {
+      title: 'With a mouth that wide, what does a whale shark eat? At Kaiyukan, Osaka',
+      ask: 'The biggest fish in the world opens its mouth this wide. To eat what?',
+      points: [
+        'The whale shark is the biggest fish in the world, yet it mainly eats tiny plankton',
+        'It swims open-mouthed at the surface and filters food from the water. Researchers estimate that a 6-meter one filters about 600 tons of water in an hour',
+        'At Kaiyukan you see its mouth from the upper floor. Wind down for under 20 minutes and you see its belly in the same tank',
+        'Tickets are for timed entry. We bought ours around 1 p.m. and got in at 2:15, so book online ahead',
+        'The other 6 aquariums that fish lovers should visit are in episode 16',
+      ],
+    },
+    ja: {
+      title: 'こんなに大きな口で、ジンベエザメは何を食べる？大阪・海遊館',
+      ask: '世界最大の魚は、こんなに大きな口で何を食べるのでしょう？',
+      points: [
+        'ジンベエザメは世界最大の魚なのに、主食は小さなプランクトン',
+        '水面で口を開けて泳ぎ、水からエサをこし取る。研究の推定では、全長6メートルで1時間に約600トンの水をろ過する',
+        '海遊館では、上の階で口が、ぐるりと20分足らず下りると同じ水槽でお腹が見える',
+        '入館は時間指定制。この日は午後1時ごろに購入し、入れたのは2時15分。事前のネット予約がおすすめ',
+        '魚好きが行くべき水族館、あと6館は第16話で',
+      ],
+    },
+    links: {
+      facebook: 'https://www.facebook.com/reel/2438422780026196',
+      instagram: 'https://www.instagram.com/reel/Dhrf6F7BE9l/',
+      tiktok: 'https://www.tiktok.com/@subsakana/video/7726061509419240722',
+      youtube: 'https://www.youtube.com/shorts/KFT2Bkg5OAE',
+    },
+  },
+  {
     no: 16,
     title: '7 อควาเรียมญี่ปุ่น ที่ละหนึ่งตัวที่ต้องเห็น',
     ask: 'ปลาซัมมะ (さんま) ตัวเป็นๆ มีให้ดูทั้งปีที่ไหน',
@@ -1175,9 +1221,12 @@ const WORDS = [
   { th: 'คุโรมากุโระ', jp: 'くろまぐろ', sci: 'Thunnus orientalis', d: 'ทูน่าครีบน้ำเงิน ดูทั้งฝูงได้ที่คาไซรินไก โตเกียว', ep: 16,
     en: { n: 'Kuromaguro', d: 'Pacific bluefin tuna. See a whole school at Kasai Rinkai in Tokyo' },
     ja: { d: '東京の葛西臨海水族園で群れが見られる' } },
-  { th: 'จิมเบซาเมะ', jp: 'ジンベエザメ', sci: 'Rhincodon typus', d: 'ฉลามวาฬ ปลาที่ใหญ่ที่สุดในโลก', ep: 16,
-    en: { n: 'Jinbei-zame', d: 'Whale shark, the biggest fish in the world' },
-    ja: { d: '世界最大の魚' } },
+  { th: 'จิมเบซาเมะ', jp: 'ジンベエザメ', sci: 'Rhincodon typus', d: 'ฉลามวาฬ ปลาที่ใหญ่ที่สุดในโลก แต่กินแพลงก์ตอนตัวจิ๋วเป็นหลัก', ep: 19,
+    en: { n: 'Jinbei-zame', d: 'Whale shark, the biggest fish in the world, yet it mainly eats tiny plankton' },
+    ja: { d: '世界最大の魚なのに、主食は小さなプランクトン' } },
+  { th: 'ไคยูคัง', jp: '海遊館', d: 'อควาเรียมในโอซาก้า ดูฉลามวาฬได้ทั้งจากชั้นบนและชั้นล่างของตู้เดียวกัน', ep: 19,
+    en: { n: 'Kaiyukan', d: 'An aquarium in Osaka where you see whale sharks from above and below in the same tank' },
+    ja: { d: '大阪の水族館。同じ水槽のジンベエザメを上の階と下の階から見られる', y: 'かいゆうかん' } },
   { th: 'ซีลาแคนท์', jp: 'シーラカンス', d: 'ปลาที่หน้าตาแทบไม่เปลี่ยนมาราว 350 ล้านปี', ep: 16,
     en: { n: 'Coelacanth', d: 'A fish that has hardly changed in about 350 million years' },
     ja: { d: '約3億5千万年、姿がほとんど変わっていない魚' } },

@@ -23,6 +23,57 @@ document.head.append(Object.assign(document.createElement('script'), { src: 'htt
 
 const EPISODES = [
   {
+    no: 29,
+    title: 'ปลาสลาด หรือปลาฉลาด ฉลาดจริงไหม',
+    ask: 'ปลาตัวนี้หลายคนเรียกว่า ปลาฉลาด แล้วมันฉลาดจริงไหม',
+    cover: 'img/ep-29.webp', length: '1:43', date: '2 ม.ค. 2027',
+    refs: [
+      "Fricke, R., Eschmeyer, W. N., & Van der Laan, R. (Eds.). (2026). *Eschmeyer's Catalog of Fishes*. California Academy of Sciences. https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=10128",
+      "Froese, R., & Pauly, D. (Eds.). (n.d.). *Notopterus notopterus*. FishBase. https://fishbase.de/summary/7990",
+      "KhSearch. (2019). *ស្លាត ឆ្លាត*. https://legacy.khsearch.com/qna/19930",
+      "The ETYFish Project. (2024). *Family Notopteridae*. https://etyfish.org/notopteridae/",
+      "Yanwirsal, H., Bartsch, P., & Kirschbaum, F. (2017). Reproduction and development of the asian bronze featherback Notopterus notopterus (Pallas, 1769) in captivity. *Zoosystematics and Evolution, 93*(2), 299–324. https://doi.org/10.3897/zse.93.13341",
+      "ราชบัณฑิตยสถาน. (n.d.). ฉลาด. ใน *พจนานุกรมแปลไทย-ไทย*, Sanook Dictionary. https://dictionary.sanook.com/search/dict-th-th-royal-institute/ฉลาด",
+      "วันวาน...ของบางกรูด. (2555). *มัจฉา...เริงร่าธาร (ปลากราย ปลาสลาด)*. http://bangkrod.blogspot.com/2012/02/blog-post_24.html",
+      "สำนักงานนโยบายและแผนทรัพยากรธรรมชาติและสิ่งแวดล้อม. (n.d.). *Notopterus notopterus*. TH-BIF. https://thbif.onep.go.th/taxons/detail/28010",
+    ],
+    points: [
+      'พจนานุกรมแยก ฉลาด ที่แปลว่าไหวพริบดี กับ ฉลาด ที่เป็นชื่อปลา ไว้คนละคำ ชื่อนี้จึงน่าจะแค่เสียงคล้าย',
+      'แยกจากปลากรายตัวโตที่จุด ปลากรายมีจุดดำเรียงเหนือครีบก้น ปลาสลาดสีเรียบ แต่ตอนเด็กมีลายบั้งทั้งคู่',
+      'ปี 1769 เคยถูกตั้งชื่อไว้ในสกุลเดียวกับปลาไหลไฟฟ้า ทั้งที่เป็นปลาคนละอันดับ',
+      'พ่อปลาเฝ้าไข่ราวหนึ่งสัปดาห์จนลูกฟัก',
+      'ทำทอดมันแทนปลากรายได้ ทางอีสานขูดเนื้อไปทำหมกจ๊อ',
+    ],
+    en: {
+      title: 'Pla salat, the Thai “clever fish”. Is it really clever?',
+      ask: 'Many Thais call this fish pla chalat, “clever fish”. Is it really clever?',
+      points: [
+        'The dictionary lists “chalat” (quick-witted) and “chalat” (the fish) as two separate words, so the name probably just sounds similar',
+        'Tell adults from pla krai by the spots: pla krai has black ones above the anal fin, pla salat is plain. Young ones of both have bars',
+        'In 1769 it was named in the same genus as the electric eel, though they belong to different orders',
+        'The father guards the eggs for about a week, until they hatch',
+        'It can replace pla krai in fish cakes, and in Isan the meat is scraped off to make mok jo',
+      ],
+    },
+    ja: {
+      title: 'タイの「賢い魚」プラー・サラート、本当に賢い？',
+      ask: '「賢い魚」と呼ばれるタイの魚。本当に賢いのでしょうか？',
+      points: [
+        '辞書では「頭がいい」のチャラートと魚の名前のチャラートは別の言葉。たぶん音が似ているだけ',
+        '大人のプラー・クラーイには尻びれの上に黒い斑点があり、サラートは無地。子どものころはどちらにも縞がある',
+        '1769年にはデンキウナギと同じ属の魚として名付けられた。実際は目から違う魚',
+        'お父さんが約1週間、ふ化するまで卵を守る',
+        'クラーイの代わりにさつま揚げにできる。東北部では身をこそげてモックジョーを作る',
+      ],
+    },
+    links: {
+      facebook: 'https://www.facebook.com/reel/2362014904359170',
+      instagram: 'https://www.instagram.com/reel/Dhr7D69SxEB/',
+      tiktok: 'https://www.tiktok.com/@subsakana/video/7726119744675368199',
+      youtube: 'https://www.youtube.com/shorts/5uhcEzXiiIE',
+    },
+  },
+  {
     no: 19,
     title: '{ฉลามวาฬ|ジンベエザメ} อ้าปากกว้างขนาดนี้ กินอะไร ที่{ไคยูคัง|海遊館} โอซาก้า',
     ask: 'ปลาที่ใหญ่ที่สุดในโลก อ้าปากกว้างขนาดนี้ กินอะไร',
@@ -1607,6 +1658,19 @@ const WORDS = [
   { th: 'ปลางวงช้าง', sci: 'วงศ์ Mormyridae', d: 'ปลาแอฟริกา ญาติที่ใกล้ปลากรายกว่าตะพัด ปล่อยไฟฟ้าอ่อนๆ ไว้หาทางและสื่อสาร', ep: 26,
     en: { n: 'Elephantfish', d: 'African fishes closer to pla krai than the arowana is. They use weak electricity to find their way and communicate' },
     ja: { n: 'エレファントフィッシュ', d: 'アロワナよりも近い、アフリカの親戚。弱い電気で周囲を探り、仲間と交信する' } },
+
+  { th: 'ปลาสลาด', sci: 'Notopterus notopterus', d: 'วงศ์เดียวกับปลากราย แต่ตัวเล็กกว่า ตัวโตสีเรียบไม่มีจุด พ่อปลาเฝ้าไข่จนลูกฟัก', ep: 29,
+    en: { n: 'Pla salat (bronze featherback)', d: 'Same family as pla krai but smaller, and plain with no spots when grown. The father guards the eggs until they hatch' },
+    ja: { n: 'プラー・サラート', d: 'プラー・クラーイと同じ科で、体は小さめ。大人は無地で斑点がない。父親がふ化するまで卵を守る' } },
+  { th: 'ปลาฉลาด', d: 'อีกชื่อของปลาสลาด น่าจะแค่เสียงคล้าย ไม่ได้แปลว่าฉลาด', ep: 29,
+    en: { n: 'Pla chalat', d: 'Another name for pla salat. It sounds like “clever” but probably isn\'t praise' },
+    ja: { n: 'プラー・チャラート', d: 'プラー・サラートの別名。「賢い」と音が似ているだけで、ほめ言葉ではなさそう' } },
+  { th: 'ปลาตอง', d: 'ชื่อที่ทางอีสานเรียกปลาสลาด', ep: 29,
+    en: { n: 'Pla tong', d: 'What people in Isan, northeastern Thailand, call pla salat' },
+    ja: { n: 'プラー・トーン', d: 'タイ東北部でのプラー・サラートの呼び名' } },
+  { th: 'หมกจ๊อ', d: 'อาหารอีสาน ใช้เนื้อปลาสลาดที่ขูดออกมาทำ', ep: 29,
+    en: { n: 'Mok jo', d: 'An Isan dish made with meat scraped from pla salat' },
+    ja: { n: 'モックジョー', d: 'プラー・サラートの身をこそげて作る、タイ東北部の料理' } },
 
   { th: 'ชิมะฮอกเกะ', jp: 'しまほっけ', sci: 'Pleurogrammus monopterygius', d: 'ฮอกเกะตัวที่มีลาย แถบเข้มพาดจากหลังถึงท้อง ไม่ใช่ญาติซาบะ พ่อเป็นคนเฝ้าไข่', ep: 24,
     en: { n: 'Shima hokke', d: 'Atka mackerel, the hokke with stripes. Bold bars from back to belly. Not related to saba, and dad guards the eggs' },
